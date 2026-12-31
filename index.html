@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mashood Thennala Kuri V34</title>
+<title>Mashood Thennala Kuri V35.1</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f5f7fb;--c:#fff;--t:#1e293b;--m:#666;--l:#eee;--g:#2E7D32}
@@ -55,7 +55,7 @@ input,select,textarea{width:100%;padding:11px;border-radius:16px;border:2px soli
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-import {getDatabase,ref,onValue,set,get} from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+import {getDatabase,ref,onValue,set,get,runTransaction,update} from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
 const db=getDatabase(initializeApp({apiKey:"AIzaSyAMgfioVqgKQfOfiPsc1TDlTuWZZyH0Zq0",authDomain:"mashood-kuri.firebaseapp.com",databaseURL:"https://mashood-kuri-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"mashood-kuri",appId:"1:1016691708150:web:02d79ef9ddc5dff3285cd7"}));
 const $=id=>document.getElementById(id),W=o=>Object.assign(window,o);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -95,12 +95,12 @@ function draw(force){
  if(tab==='wheel'&&role&&$('wh')){$('wh').appendChild(cv);drawWheel(rot)}
  const qb=$('qr'),u=data.upi,g=meG();if(qb&&u&&u.id&&g&&window.QRCode)new QRCode(qb,{text:'upi://pay?pa='+u.id+'&pn='+(u.name||'Kuri')+'&am='+(g.amount||20000)+'&cu=INR&tn=Kuri',width:180,height:180});
  fresh=false;tick()}
-function login(){return '<div style="min-height:90vh;display:flex;align-items:center"><div class="card" style="width:100%;text-align:center"><div style="font-size:3rem">🪙</div><h2 style="color:var(--g)">Mashood Thennala Kuri</h2><p style="font-size:.8rem;color:var(--m);margin-bottom:10px">V34 • Live</p><select id="lr" onchange="setRole(this.value)"><option value="admin"'+(lrole==='admin'?' selected':'')+'>👑 Admin</option><option value="member"'+(lrole==='member'?' selected':'')+'>👤 Member</option></select>'+(lrole==='admin'?'<select id="lk">'+KS.map(k=>'<option value="'+k+'"'+(k===kid?' selected':'')+'>Kuri '+k.split('_')[1]+'</option>').join('')+'</select><input id="lp" type="password" placeholder="Admin Password">':'<input id="lp" type="password" maxlength="4" inputmode="numeric" placeholder="ഫോൺ നമ്പറിന്റെ അവസാന 4 അക്കം">')+'<button class="btn" onclick="login()">🔓 Login</button><div id="lm" style="color:#c62828;font-weight:700;min-height:20px"></div><hr style="margin:18px 0;border:none;border-top:1px solid var(--l)"><button class="btn o" onclick="showApply()">📝 Apply to Join (New Member)</button></div></div>'}
+function login(){return '<div style="min-height:90vh;display:flex;align-items:center"><div class="card" style="width:100%;text-align:center"><div style="font-size:3rem">🪙</div><h2 style="color:var(--g)">Mashood Thennala Kuri</h2><p style="font-size:.8rem;color:var(--m);margin-bottom:10px">V35.1 • Live</p><select id="lr" onchange="setRole(this.value)"><option value="admin"'+(lrole==='admin'?' selected':'')+'>👑 Admin</option><option value="member"'+(lrole==='member'?' selected':'')+'>👤 Member</option></select>'+(lrole==='admin'?'<select id="lk">'+KS.map(k=>'<option value="'+k+'"'+(k===kid?' selected':'')+'>Kuri '+k.split('_')[1]+'</option>').join('')+'</select><input id="lp" type="password" placeholder="Admin Password">':'<input id="lp" type="password" maxlength="4" inputmode="numeric" placeholder="ഫോൺ നമ്പറിന്റെ അവസാന 4 അക്കം">')+'<button class="btn" onclick="login()">🔓 Login</button><div id="lm" style="color:#c62828;font-weight:700;min-height:20px"></div><hr style="margin:18px 0;border:none;border-top:1px solid var(--l)"><button class="btn o" onclick="showApply()">📝 Apply to Join (New Member)</button></div></div>'}
 const adm=()=>role==='admin';
 function shell(){
  const pr=reqs().filter(x=>x.s==='p').length;
  const jr=Object.values(joinReqs).filter(x=>x.status==='pending').length;
- const T=adm()?[['home','🏠','Home'],['members','👥','Members'],['pay','₹','Pay'],['wheel','🎡','Wheel'],['upi','💳','Pay+'+(pr?' ('+pr+')':'')],['notif','🔔','Notif'+(jr?' ('+jr+')':'')],['hist','↻','History'],['rules','📜','Rules'],['set','⚙','Settings']]:[['home','🏠','Home'],['members','👥','Members'],['wheel','🎡','Wheel'],['upi','💳','Pay Now'],['hist','↻','History'],['rules','📜','Rules']];
+ const T=adm()?[['home','🏠','Home'],['members','👥','Members'],['pay','₹','Pay'],['collection','💰','Collection'],['wheel','🎡','Wheel'],['upi','💳','Pay+'+(pr?' ('+pr+')':'')],['notif','🔔','Notif'+(jr?' ('+jr+')':'')],['hist','↻','History'],['rules','📜','Rules'],['set','⚙','Settings']]:[['home','🏠','Home'],['members','👥','Members'],['wheel','🎡','Wheel'],['upi','💳','Pay Now'],['hist','↻','History'],['rules','📜','Rules']];
  return '<div class="top"><span class="st '+(conn?'on':'off')+'">'+(conn?'✅ LIVE':'⚠ OFFLINE')+'</span>'+(adm()?'<select onchange="chK(this.value)">'+KS.map(k=>'<option value="'+k+'"'+(k===kid?' selected':'')+'>Kuri '+k.split('_')[1]+'</option>').join('')+'</select>':'<b style="flex:1;font-size:.85rem">👤 '+esc(me)+' • '+kname+'</b>')+'<button class="btn rd sm" onclick="logout()">Out</button></div><div class="tabs">'+T.map(t=>'<button class="'+(tab===t[0]?'a':'')+'" onclick="go(\''+t[0]+'\')"><b>'+t[1]+'</b>'+t[2]+'</button>').join('')+'</div>'+V[tab]()}
 const V={
 home(){const m=MKF(),n=data.groups.length,pd=data.groups.filter(g=>paid(g)).length,pc=n?Math.round(pd/n*100):0,g=meG(),lw=data.allWinners.length?data.allWinners[data.allWinners.length-1].mainName:'—';
@@ -110,6 +110,7 @@ home(){const m=MKF(),n=data.groups.length,pd=data.groups.filter(g=>paid(g)).leng
  if(g){const months=getMonths(),paidCount=months.filter(m=>paid(g,m)).length;
   h+='<div class="card"><h3>💳 Your Payment History</h3><b>Paid '+paidCount+'/25 months</b> • This month: '+(paid(g)?'✅ Paid':'⏳ Pending')+'<div class="bar"><i style="width:'+(paidCount*4)+'%"></i></div><div class="dots">'+months.map((m,i)=>'<i class="'+(paid(g,m)?'y':'')+'" title="'+monthName(m)+'">'+(i+1)+'</i>').join('')+'</div><button class="btn gd" style="margin-top:12px" onclick="memberPDF()">📄 Download Payment PDF</button></div>'}
  if(data.waGroupLink)h+='<a class="btn wa" href="'+esc(data.waGroupLink)+'" target="_blank">👥 WhatsApp Group</a>';
+ if(adm())h+='<button class="btn gd" onclick="go(\'collection\')">💰 Smart Collection</button>';
  if(adm())h+='<button class="btn wa" onclick="openWA([],0)" style="font-size:1.05rem;padding:14px">📢 Broadcast Message</button>';
  return h+'<button class="btn o" onclick="dark()">🌙 Dark Mode</button>'},
 members(){let h='<div class="card"><h3>👥 Members ('+data.groups.length+'/25)</h3>'+(data.groups.map((g,i)=>'<div class="r"><span>'+(g.photo&&g.photo.length>50?'<img src="'+g.photo+'" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #2E7D32;vertical-align:middle;margin-right:6px">':'')+'<b>'+(i+1)+'. '+esc(g.mainName)+'</b>'+(g.subMembers.length?' <small>+'+g.subMembers.length+' group</small>':'')+'<br><small>'+(adm()?esc(g.phone||'-')+' • ':'')+'Paid '+cnt(g)+'/25</small>'+g.subMembers.map((m,si)=>'<br><small>• '+esc(m)+(adm()?' <a href="#" style="color:#c62828" onclick="delSub('+i+','+si+');return false">✕</a>':'')+'</small>').join('')+'</span>'+(adm()?'<button class="p pn" onclick="del('+i+')">✕</button>':'')+'</div>').join('')||'<small>മെംബർമാർ ഇല്ല</small>')+'</div>';
@@ -188,7 +189,7 @@ setInterval(tick,1000);
 W({draw,MKF,setPm(v){pm=v;draw(true)},setRole(v){lrole=v;draw(true)},
  go(t){tab=t;draw(true)},
  dark(){document.body.classList.toggle('dk');localStorage.dk=document.body.classList.contains('dk')?'1':'0'},
- chK(k){kid=k;localStorage.kid=k;setKname();data=norm();ext={};exits={};logins={};watch();draw(true)},
+ chK(k){colStop();if(tab==='collection')tab='home';kid=k;localStorage.kid=k;setKname();data=norm();ext={};exits={};logins={};watch();draw(true)},
  showApply(){window._jphoto='';modal(`<h3 style="text-align:center;color:var(--g)">📝 Application to Join</h3>
 <p style="font-size:.78rem;color:var(--m);text-align:center;margin-bottom:10px">Mashood Thennala Kuri • 25 Months • ₹20,000 / month</p>
 <div style="max-height:70vh;overflow:auto;padding-right:4px">
@@ -306,7 +307,7 @@ body{font-family:'Inter',system-ui,sans-serif;color:#1a1a2e;background:#faf9f6;p
   sessionStorage.role=role;sessionStorage.me=me;localStorage.kid=kid;setKname();tab='home';watch();draw(true);
   if(role==='member'){logLogin(me,kid,l4p(p));toast('👋 സ്വാഗതം, <b>'+esc(me)+'</b><br><span style="font-size:.72rem;font-weight:600;opacity:.85">'+esc(kname)+' • Member Login ✓</span>',6000);pushNotif('സ്വാഗതം '+me,'Mashood Thennala Kuri — '+kname+' ലോഗിൻ വിജയിച്ചു')}
   else{toast('👑 സ്വാഗതം Admin<br><span style="font-size:.72rem;font-weight:600;opacity:.85">'+esc(kname)+'</span>',4000)}},
- logout(){sessionStorage.clear();role='';me='';if(u1)u1();if(u2)u2();if(u3)u3();if(u4)u4();if(u5)u5();draw(true)},
+ logout(){colStop();sessionStorage.clear();role='';me='';if(u1)u1();if(u2)u2();if(u3)u3();if(u4)u4();if(u5)u5();draw(true)},
  tg(i){const g=data.groups[i];if(g.monthlyPayments[pm]){delete g.monthlyPayments[pm];save();return}g.monthlyPayments[pm]=true;save();setTimeout(function(){window.paidWA(g,pm)},260)},
  tgm(i){const g=data.groups[i],m=MKF();g.monthlyPayments[m]=true;save();setTimeout(function(){window.paidWA(g,m)},260)},
  tgMonth(i,m){const g=data.groups[i];if(g.monthlyPayments[m]){delete g.monthlyPayments[m];save();return}g.monthlyPayments[m]=true;save();setTimeout(function(){window.paidWA(g,m)},260)},
@@ -562,6 +563,332 @@ W({shuf(){if(spinning)return;for(let i=data.groups.length-1;i>0;i--){const j=Mat
   (function f(t){const p=Math.min((t-t0)/dur,1);rot=st+dl_*(1-Math.pow(1-p,5));const c=Math.floor(rot/s);if(c!==lc){lc=c;tk()}drawWheel(rot);if(p<1)requestAnimationFrame(f);else{spinning=false;fanfare();win=E[wi];if(preWin){win.man=1;preWin=null}winTxt='🎉 '+win.mainName+' 🎉';setTimeout(stopRec,2000);
    modal('<div style="text-align:center"><h3>🎉 വിജയി!</h3><div class="wn">'+esc(win.mainName)+'</div><button class="btn" onclick="saveWin()">✅ Save Winner</button><button class="btn o" onclick="closeM();draw(true)">❌ Cancel</button></div>')}})(t0)},
  saveWin(){if(!win)return;const g=data.groups.find(x=>x.id===win.id);data.allWinners.push({mainName:win.mainName,subMembers:win.subMembers||[],date:new Date().toLocaleDateString(),manual:win.man?1:0});if(g)g.eligibility=false;win=null;closeM();save()}});
+/* ===== V35: encrypted two-admin collection ledger =====
+   Separate Firebase path: existing V34 records are never migrated or overwritten.
+   Shared passphrase is not saved; each administrator chooses their profile. */
+const COL_BASE='mashood_ext/', COL_DUE=20000, COL_TARGET=480000;
+let colMonth=getMonths().includes(MKF())?MKF():getMonths()[0], colKey=null, colActor='1',
+    colKid='', colCfg=null, colLedger=null, colCfgRev=0, colRev=0, colStopCfg=null,
+    colStopMonth=null, colLoading=false, colBusy=false, colError='', colEpoch=0, colFilter='all', colVerifiedCfg=false;
+const colClone=o=>JSON.parse(JSON.stringify(o));
+const colMoney=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const colGroup=g=>colCfg?.groups?.[String(g.id)]||'';
+const colName=id=>data.groups.find(g=>String(g.id)===String(id))?.mainName||colLedger?.members?.[id]?.name||'Unknown';
+const colAdmin=a=>colCfg?.names?.[a]||('Admin '+a);
+const colDest=d=>d==='w'?'കുറിയടിച്ച ആൾ':colAdmin(d);
+const colPath=(k=colKid)=>COL_BASE+k+'/collection_v35';
+const colAad=(p,k=colKid)=>new TextEncoder().encode('Mashood Kuri V35|'+k+'|'+p);
+const colValidId=id=>!!id&&/^[a-zA-Z0-9_-]+$/.test(String(id));
+const colB64=b=>{let x='';for(let j=0;j<b.length;j+=8192)x+=String.fromCharCode(...b.subarray(j,j+8192));return btoa(x)};
+const colBytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+const colId=()=>crypto.randomUUID?crypto.randomUUID():colB64(crypto.getRandomValues(new Uint8Array(18))).replace(/[^a-z0-9]/gi,'')+Date.now();
+async function colDerive(pass,salt){
+ const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:colBytes(salt),iterations:310000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function colSeal(obj,p,key=colKey,k=colKid){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const bytes=new TextEncoder().encode(JSON.stringify(obj));
+ const enc=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:colAad(p,k)},key,bytes);
+ return {iv:colB64(iv),box:colB64(new Uint8Array(enc))};
+}
+async function colOpen(envelope,p,key=colKey,k=colKid){
+ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:colBytes(envelope.iv),additionalData:colAad(p,k)},key,colBytes(envelope.box));
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+function colBlank(){return {winner:'',members:{},payments:[],transfers:[],locked:false,audit:[]}}
+function colRows(l=colLedger){return l?.payments||[]}
+function colTransfers(l=colLedger){return l?.transfers||[]}
+function colTotals(l=colLedger){
+ const t={target:COL_TARGET,confirmed:0,pending:0,direct:0,cash:0,gpay:0,held:{'1':0,'2':0},received:0,byGroup:{'1':0,'2':0},targets:{'1':0,'2':0},members:{},legacy:0};
+ if(!l?.winner)return t;
+ Object.entries(l.members||{}).forEach(([id,m])=>{if(id!==l.winner){t.members[id]={confirmed:0,pending:0};t.targets[m.group]+=COL_DUE}});
+ for(const p of colRows(l)){
+  if(p.voided||!t.members[p.member])continue;
+  if(p.status==='pending'){t.pending+=p.amount;t.members[p.member].pending+=p.amount;continue}
+  if(p.status!=='confirmed')continue;
+  t.confirmed+=p.amount;t.members[p.member].confirmed+=p.amount;t.byGroup[l.members[p.member].group]+=p.amount;
+  if(p.method==='cash')t.cash+=p.amount;else t.gpay+=p.amount;
+  if(p.to==='w'){t.direct+=p.amount;t.received+=p.amount}else t.held[p.to]+=p.amount;
+ }
+ for(const x of colTransfers(l)){
+  if(x.voided||x.status!=='confirmed')continue;
+  t.held[x.from]-=x.amount;
+  if(x.to==='w')t.received+=x.amount;else t.held[x.to]+=x.amount;
+ }
+ return t;
+}
+function colStop(){colEpoch++;if(colStopCfg)colStopCfg();if(colStopMonth)colStopMonth();colStopCfg=colStopMonth=null;colKey=null;colCfg=colLedger=null;colKid='';colCfgRev=colRev=0;colLoading=colBusy=colVerifiedCfg=false;colError=''}
+function colRedraw(){if(adm()&&tab==='collection')draw(true)}
+function colStatus(s){colError=s;colRedraw()}
+function colReady(){return adm()&&colKey&&colKid===kid&&colVerifiedCfg&&colCfg&&conn&&!colLoading&&!colBusy}
+function colMonthReady(){return colReady()&&colLedger}
+function colMonthOptions(){return getMonths().map((m,i)=>'<option value="'+m+'"'+(m===colMonth?' selected':'')+'>'+(i+1)+'. '+monthName(m)+'</option>').join('')}
+function colListenMonth(){
+ if(colStopMonth)colStopMonth();
+ colLedger=null;colRev=0;colLoading=true;
+ const k=colKid,m=colMonth,key=colKey,epoch=++colEpoch;
+ colStopMonth=onValue(ref(db,colPath(k)+'/months/'+m),async s=>{
+   const env=s.val();
+   try{const l=env?await colOpen(env,'month/'+m,key,k):colBlank();
+    if(epoch!==colEpoch||k!==colKid||m!==colMonth||(env?.rev||0)<colRev)return;
+    colLedger=l;colRev=env?.rev||0;colLoading=false;colError='';colRedraw();
+   }catch(e){if(epoch===colEpoch){colLoading=false;colStatus('മാസക്കണക്ക് തുറക്കാൻ കഴിഞ്ഞില്ല. Passphrase / ഡാറ്റ പരിശോധിക്കുക.')}}},
+   ()=>{if(epoch===colEpoch){colLoading=false;colStatus('Firebase അനുമതി ലഭിച്ചില്ല.')}})
+}
+async function colUnlock(){
+ if(!adm()||!conn)return alert('LIVE കണക്ഷനും Admin login-ഉം ആവശ്യമാണ്.');
+ if(!crypto.subtle)return alert('HTTPS-ൽ ആപ്പ് തുറക്കണം. സുരക്ഷിത encryption ലഭ്യമല്ല.');
+ const p=$('colPass').value;
+ if(p.length<8)return alert('കുറഞ്ഞത് 8 അക്ഷരമുള്ള ശക്തമായ Collection password വേണം.');
+ const actor=$('colActor').value,k=kid,button=$('colUnlockBtn');button.disabled=true;
+ try{
+   const r=ref(db,colPath(k)+'/settings'),snap=await get(r);
+   let env=snap.val(),key;
+   if(!env){
+     if(!confirm('ഈ കുറിക്ക് പുതിയ Collection ledger ആരംഭിക്കണോ? ഈ passphrase രണ്ടാമത്തെ അഡ്മിനും സ്വകാര്യമായി നൽകണം. മറന്നാൽ ഡാറ്റ തിരിച്ചെടുക്കാനാകില്ല.'))return;
+     const salt=colB64(crypto.getRandomValues(new Uint8Array(16)));key=await colDerive(p,salt);
+     const cfg={names:{'1':'Admin 1','2':'Admin 2'},groups:{},winners:{}};
+     const proposed={...(await colSeal(cfg,'settings',key,k)),salt,rev:1};
+     const result=await runTransaction(r,v=>v==null?proposed:undefined,{applyLocally:false});
+     if(!result.committed)throw new Error('മറ്റൊരു അഡ്മിൻ Ledger ആരംഭിച്ചു. വീണ്ടും Unlock ചെയ്യുക.');
+     env=proposed;
+   }else key=await colDerive(p,env.salt);
+   const cfg=await colOpen(env,'settings',key,k);
+   if(!adm()||kid!==k)return;
+   colStop();colKid=k;colKey=key;colActor=actor;colCfg=cfg;colCfgRev=env.rev;colVerifiedCfg=true;
+   colStopCfg=onValue(r,async s=>{
+     const v=s.val();if(colKid!==k||colKey!==key)return;
+     try{if(!v)throw Error('missing');const c=await colOpen(v,'settings',key,k);
+       if(colKid!==k||colKey!==key||v.rev<colCfgRev)return;
+       colCfg=c;colCfgRev=v.rev;colVerifiedCfg=true;colRedraw();
+     }catch(e){colVerifiedCfg=false;colStatus('Collection settings വായിക്കാൻ കഴിയുന്നില്ല.')}} ,
+     ()=>{colVerifiedCfg=false;colStatus('Collection settings access denied.')});
+   colListenMonth();colRedraw();
+ }catch(e){alert('Unlock ചെയ്യാനായില്ല. Passphrase അല്ലെങ്കിൽ Firebase അനുമതി പരിശോധിക്കുക. '+(e.message||''));}
+ finally{if(button.isConnected)button.disabled=false}
+}
+async function colWrite(p,value,revision,key=colKey,k=colKid){
+ const enc=await colSeal(value,p,key,k);
+ if(enc.box.length>8500000)throw Error('മാസത്തിലെ സ്ക്രീൻഷോട്ടുകൾ കൂടുതലാണ്. ചെറിയ ചിത്രങ്ങൾ ഉപയോഗിക്കുക.');
+ const path=p==='settings'?'/settings':'/months/'+p.split('/')[1];
+ let prior=null;
+ const result=await runTransaction(ref(db,colPath(k)+path),v=>{
+    if((v?.rev||0)!==revision)return;
+    prior=v;return {...enc,rev:revision+1,...(p==='settings'?{salt:v?.salt}: {})};
+ },{applyLocally:false});
+ if(!result.committed)throw Error('മറ്റൊരു അഡ്മിൻ കണക്ക് മാറ്റി. പുതിയ കണക്ക് വന്ന ശേഷം വീണ്ടും ശ്രമിക്കുക.');
+ return result.snapshot.val();
+}
+async function colUpdateCfg(mut){
+ if(!colReady())return alert('Ledger LIVE ആയിരിക്കണം.');
+ const key=colKey,k=colKid,rev=colCfgRev;
+ colBusy=true;
+ try{const c=colClone(colCfg);mut(c);
+   const env=await colWrite('settings',c,rev,key,k);
+   if(colKey===key&&colKid===k){colCfg=c;colCfgRev=env.rev;}
+   return true;
+ }catch(e){alert(e.message);return false}
+ finally{if(colKey===key){colBusy=false;colRedraw()}}
+}
+async function colUpdate(mut,action,allowLocked=false){
+ if(!colMonthReady())return alert('Ledger LIVE ആയിരിക്കണം.');
+ if(colLedger.locked&&!allowLocked)return alert('ഈ മാസം Lock ചെയ്തിട്ടുണ്ട്.');
+ const key=colKey,k=colKid,m=colMonth,rev=colRev,actor=colActor;
+ colBusy=true;
+ try{const l=colClone(colLedger);mut(l);
+   l.audit=l.audit||[];l.audit.push({action,actor,at:new Date().toISOString()});
+   const env=await colWrite('month/'+m,l,rev,key,k);
+   if(colKey===key&&colMonth===m&&colKid===k){colLedger=l;colRev=env.rev}
+   return true;
+ }catch(e){alert(e.message);return false}
+ finally{if(colKey===key){colBusy=false;colRedraw()}}
+}
+function colGroupSetup(){
+ if(!colReady())return alert('Ledger LIVE ആയിരിക്കണം.');
+ const groups=data.groups, stable=groups.every(g=>colValidId(g.id))&&new Set(groups.map(g=>String(g.id))).size===groups.length;
+ if(!stable)return alert('അംഗങ്ങളുടെ ID പരിശോധിക്കുക. Duplicate / missing ID ഉണ്ട്.');
+ modal('<h3>👥 Admin ഗ്രൂപ്പ് ക്രമീകരണം</h3><p style="font-size:.78rem;color:var(--m)">25 അംഗങ്ങളിൽ 13 പേർ Admin 1, 12 പേർ Admin 2. ഗ്രൂപ്പ് പേര് മാറ്റാം. പഴയ മാസത്തിന്റെ ഗ്രൂപ്പ് മാറില്ല.</p><label>Admin 1 പേര്<input id="colN1" value="'+colAttr(colAdmin('1'))+'"></label><label>Admin 2 പേര്<input id="colN2" value="'+colAttr(colAdmin('2'))+'"></label><div id="colGroupCount"></div>'+groups.map((g,i)=>'<div class="r"><b>'+esc(g.mainName)+'</b><select style="width:130px" class="colAssign" data-member="'+colAttr(g.id)+'" onchange="colCountGroups()"><option value="">Select</option><option value="1"'+(colGroup(g)==='1'?' selected':'')+'>Admin 1</option><option value="2"'+(colGroup(g)==='2'?' selected':'')+'>Admin 2</option></select></div>').join('')+'<button class="btn" onclick="colSaveGroups()">Save groups</button><button class="btn o" onclick="closeM()">Cancel</button>');colCountGroups();
+}
+const colAttr=v=>esc(v).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+function colCountGroups(){const s=[...document.querySelectorAll('.colAssign')].map(e=>e.value);$('colGroupCount').textContent='Admin 1: '+s.filter(x=>x==='1').length+'/13 • Admin 2: '+s.filter(x=>x==='2').length+'/12'}
+async function colSaveGroups(){
+ const els=[...document.querySelectorAll('.colAssign')],s=els.map(e=>e.value),g=data.groups;
+ if(s.length!==25||g.length!==25||s.filter(x=>x==='1').length!==13||s.filter(x=>x==='2').length!==12)return alert('13 + 12 = 25 അംഗങ്ങൾ കൃത്യമായി തിരഞ്ഞെടുക്കണം.');
+ const names={1:$('colN1').value.trim()||'Admin 1',2:$('colN2').value.trim()||'Admin 2'};
+ const map={};els.forEach(e=>map[e.dataset.member]=e.value);if(g.some(m=>!map[String(m.id)]))return alert('Member list മാറി. വീണ്ടും setup തുറക്കുക.');
+ if(await colUpdateCfg(c=>{c.groups=map;c.names=names}))closeM()
+}
+function colSetupMonth(){
+ if(!colMonthReady())return alert('Ledger LIVE ആയിരിക്കണം.');
+ if(colLedger.winner)return alert('ഈ മാസം ഇതിനകം ആരംഭിച്ചു.');
+ const gs=data.groups;
+ if(gs.length!==25||gs.filter(g=>colGroup(g)==='1').length!==13||gs.filter(g=>colGroup(g)==='2').length!==12||gs.some(g=>Number(g.amount||20000)!==20000))return alert('25 അംഗങ്ങൾ × ₹20,000, 13/12 ഗ്രൂപ്പ് ക്രമീകരണം ആദ്യം പൂർത്തിയാക്കണം.');
+ modal('<h3>🏆 '+monthName(colMonth)+' — കുറിയടിച്ച ആൾ</h3><p style="font-size:.8rem;color:var(--m)">വിജയിയുടെ ₹20,000 ഒഴിവാക്കിയാൽ 24 × ₹20,000 = ₹4,80,000. പേര് ശരിയായി പരിശോധിക്കുക.</p><select id="colWinner"><option value="">Select winner</option>'+gs.map(g=>'<option value="'+colAttr(g.id)+'">'+esc(g.mainName)+' • '+esc(colAdmin(colGroup(g)))+'</option>').join('')+'</select><button class="btn" onclick="colSaveWinner()">Confirm winner</button><button class="btn o" onclick="closeM()">Cancel</button>');
+}
+async function colSaveWinner(){
+ const id=$('colWinner').value,gs=data.groups;if(colLedger?.winner)return alert('ഈ മാസം ആരംഭിച്ചിട്ടുണ്ട്.');if(gs.length!==25||gs.filter(g=>colGroup(g)==='1').length!==13||gs.filter(g=>colGroup(g)==='2').length!==12)return alert('ഗ്രൂപ്പ് ക്രമീകരണം പരിശോധിക്കുക.');
+ if(!gs.find(g=>String(g.id)===id))return alert('വിജയിയെ തിരഞ്ഞെടുക്കണം.');
+ if(!confirm(colName(id)+' — '+monthName(colMonth)+' കുറിയടിച്ച ആളാണോ?'))return;
+ const snapshot={};gs.forEach(g=>{snapshot[String(g.id)]={name:g.mainName,group:colGroup(g)}});
+ const month=colMonth,key=colKey;
+ // Reserve a winner across the 25 rounds using the shared settings revision.
+ if(!await colUpdateCfg(c=>{c.winners=c.winners||{};if(Object.entries(c.winners).some(([m,v])=>m!==month&&v===id))throw Error('ഈ അംഗം മറ്റൊരു മാസത്തിൽ വിജയിയായി രേഖപ്പെടുത്തിയിട്ടുണ്ട്.');if(c.winners[month]&&c.winners[month]!==id)throw Error('ഈ മാസത്തിൽ മറ്റൊരു വിജയി ഇതിനകം രേഖപ്പെടുത്തി.');c.winners[month]=id}))return;
+ if(colKey!==key||colMonth!==month)return;
+ if(await colUpdate(l=>{if(l.winner&&l.winner!==id)throw Error('Winner already set');l.winner=id;l.members=snapshot},'Winner selected'))closeM()
+}
+function colLegacy(id){const g=data.groups.find(g=>String(g.id)===id);return !!g&&paid(g,colMonth)}
+function colPaymentForm(id){
+ if(!colMonthReady()||colLedger.locked)return alert('Ledger തുറക്കുക / Unlock month.');
+ const l=colLedger,t=colTotals(),m=l.members[id],row=t.members[id];
+ if(!m||!row||id===l.winner)return alert('ഈ അംഗത്തിന് ഈ മാസം അടവ് ഇല്ല.');
+ const rem=COL_DUE-row.confirmed-row.pending;
+ if(rem<=0)return alert('ഈ അംഗത്തിന് തുക മുഴുവൻ രേഖപ്പെടുത്തിയിട്ടുണ്ട്.');
+ modal('<h3>➕ '+esc(m.name)+'</h3><p style="font-size:.8rem;color:var(--m)">രേഖപ്പെടുത്താനുള്ള ബാക്കി: '+colMoney(rem)+'</p>'+(colLegacy(id)&&row.confirmed===0?'<p style="color:#a16207;font-size:.8rem">പഴയ ആപ്പിൽ Paid അടയാളമുണ്ട്. പഴയ പേയ്‌മെന്റ് ആരിലേക്കാണെന്ന് പരിശോധിച്ച് മാത്രമേ ചേർക്കാവൂ.</p>':'')+'<label>തുക<input type="number" min="1" max="'+rem+'" step="1" id="colAmt" value="'+rem+'"></label><label>പണം ലഭിച്ച ആൾ<select id="colTo"><option value="1">'+esc(colAdmin('1'))+'</option><option value="2">'+esc(colAdmin('2'))+'</option><option value="w">'+esc(colLedger.members[colLedger.winner].name)+' (Winner)</option></select></label><label>രീതി<select id="colMethod" onchange="colMethodChange()"><option value="cash">Cash</option><option value="gpay">GPay / UPI</option></select></label><div id="colUPIFields" class="hidden"><label>UPI Transaction ID / UTR<input id="colUtr" placeholder="Transaction ID"></label><label>സ്ക്രീൻഷോട്ട് (optional)<input type="file" id="colPic" accept="image/*"></label><p style="font-size:.74rem;color:var(--m)">ഒരേ UTR വീണ്ടും അനുവദിക്കില്ല. Screenshot മാത്രം പണം ലഭിച്ചതിന്റെ ഉറപ്പല്ല.</p></div><label>സ്റ്റാറ്റസ്<select id="colPayStatus"><option value="confirmed">Confirmed — പണം ലഭിച്ചതായി പരിശോധിച്ചു</option><option value="pending">Verify — ഇനിയും പരിശോധിക്കണം</option></select></label><label>കുറിപ്പ് (optional)<input id="colNote" maxlength="140"></label><button class="btn" id="colPaySave" onclick="colSavePayment('+JSON.stringify(id).replace(/"/g,'&quot;')+')">Save payment</button><button class="btn o" onclick="closeM()">Cancel</button>');
+ $('colTo').value=colActor;
+}
+function colMethodChange(){const upi=$('colMethod').value==='gpay';$('colUPIFields').classList.toggle('hidden',!upi);$('colPayStatus').value=upi?'pending':'confirmed'}
+const colUTR=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,'');
+function colDuplicate(l,utr,hash){return colRows(l).some(p=>!p.voided&&((utr&&p.utr===utr)||(hash&&p.hash===hash)))||colTransfers(l).some(p=>!p.voided&&((utr&&p.utr===utr)||(hash&&p.hash===hash)))}
+async function colReceipt(file){
+ if(!file)return {image:'',hash:''};
+ if(!file.type.startsWith('image/'))throw Error('ഒരു image file തിരഞ്ഞെടുക്കണം.');
+ if(file.size>15*1024*1024)throw Error('15 MB-ൽ കുറഞ്ഞ ചിത്രം ഉപയോഗിക്കുക.');
+ const hash=colB64(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())));
+ let image=await compressPhoto(file,1050,.79);
+ if(image.length>360000)image=await compressPhoto(file,850,.65);
+ if(image.length>360000)throw Error('ചിത്രം വലുതാണ്. Crop/resize ചെയ്ത ശേഷം ശ്രമിക്കുക.');
+ return {image,hash};
+}
+async function colSavePayment(id){
+ if(!colMonthReady())return alert('Ledger LIVE ആയിരിക്കണം.');
+ const amount=Number($('colAmt').value),to=$('colTo').value,method=$('colMethod').value,status=$('colPayStatus').value,utr=method==='gpay'?colUTR($('colUtr').value):'',file=method==='gpay'?$('colPic').files[0]:null,note=$('colNote').value.trim(),m=colMonth,k=colKid,actor=colActor,key=colKey;
+ if(!Number.isInteger(amount)||amount<=0)return alert('ശരിയായ തുക നൽകണം.');
+ if(method==='gpay'&&status==='confirmed'&&!utr)return alert('GPay confirm ചെയ്യാൻ UPI Transaction ID / UTR നിർബന്ധമാണ്.');
+ if(utr.length>80)return alert('UPI reference വളരെ വലുതാണ്.');
+ const btn=$('colPaySave');btn.disabled=true;
+ try{const r=await colReceipt(file);
+   if(colMonth!==m||colKid!==k||colKey!==key)return;
+   const success=await colUpdate(l=>{
+     const row=colTotals(l).members[id];
+     if(!row||row.confirmed+row.pending+amount>COL_DUE)throw Error('₹20,000-നേക്കാൾ കൂടുതൽ അടവ് രേഖപ്പെടുത്താൻ പാടില്ല.');
+     if(colDuplicate(l,utr,r.hash))throw Error('Duplicate UTR / screenshot കണ്ടെത്തി.');
+     l.payments.push({id:colId(),member:id,amount,to,method,status,utr,note,...r,actor,at:new Date().toISOString()});
+   },'Payment added: '+colName(id)+' • '+colMoney(amount));
+   if(success)closeM()
+ }catch(e){alert(e.message)}finally{if(btn.isConnected)btn.disabled=false}
+}
+function colDetails(id){
+ const l=colLedger,p=colRows(l).find(x=>x.id===id)||colTransfers(l).find(x=>x.id===id);if(!p)return;
+ const transfer=!!p.from;
+ modal('<h3>'+esc(transfer?'Settlement':l.members[p.member]?.name||'Payment')+'</h3><p><b>'+colMoney(p.amount)+'</b> • '+esc(p.method)+' • '+esc(p.status)+(p.voided?' • VOID':'')+'</p><p style="margin:6px 0">'+(transfer?esc(colDest(p.from))+' → ':'')+esc(colDest(p.to))+'</p><small>Recorded by '+esc(colAdmin(p.actor))+' • '+esc(new Date(p.at).toLocaleString('en-IN'))+'</small>'+(p.utr?'<p>UTR: '+esc(p.utr)+'</p>':'')+(p.note?'<p>'+esc(p.note)+'</p>':'')+(p.image&&p.image.startsWith('data:image/jpeg;base64,')?'<img style="width:100%;height:auto;max-height:60vh;object-fit:contain;margin:10px 0;border-radius:12px" src="'+p.image+'"><button class="btn o" onclick="colDownloadReceipt(\''+id+'\')">Download screenshot</button>':'')+(!l.locked&&!p.voided&&p.status==='pending'&&!transfer?'<label>Verified UTR (GPay)<input id="colConfirmUtr" value="'+colAttr(p.utr||'')+'"></label><button class="btn" onclick="colConfirmPayment(\''+id+'\')">Verify & confirm</button>':'')+(!l.locked&&!p.voided?'<button class="btn rd" onclick="colVoid(\''+id+'\')">Void / correction</button>':'')+'<button class="btn o" onclick="closeM()">Close</button>');
+}
+function colDownloadReceipt(id){const p=[...colRows(),...colTransfers()].find(x=>x.id===id);if(!p?.image)return;const a=document.createElement('a');a.href=p.image;a.download='kuri-receipt-'+id+'.jpg';a.click()}
+async function colConfirmPayment(id){
+ const p=colRows().find(x=>x.id===id);if(!p||p.voided||p.status!=='pending')return;
+ const utr=p.method==='gpay'?colUTR($('colConfirmUtr').value):'';
+ if(p.method==='gpay'&&!utr)return alert('UPI Transaction ID / UTR നൽകുക.');
+ if(!confirm('പണം ലഭിച്ച വ്യക്തിയുടെ അക്കൗണ്ടിൽ തുക പരിശോധിച്ചോ?'))return;
+ if(await colUpdate(l=>{const r=l.payments.find(x=>x.id===id);if(!r||r.voided||r.status!=='pending')throw Error('Already changed');if(utr&&[...l.payments,...l.transfers].some(x=>x.id!==id&&!x.voided&&x.utr===utr))throw Error('Duplicate UTR');r.utr=utr;r.status='confirmed';r.verifiedBy=colActor;r.verifiedAt=new Date().toISOString()},'Payment verified: '+id))closeM()
+}
+async function colVoid(id){
+ const reason=prompt('എന്തുകൊണ്ട് ഈ എൻട്രി Void ചെയ്യുന്നു? (Audit history-ൽ സൂക്ഷിക്കും)');if(!reason?.trim())return;
+ if(!confirm('എൻട്രി റദ്ദാക്കണോ? ഡാറ്റ ഇല്ലാതാക്കില്ല.'))return;
+ if(await colUpdate(l=>{const p=[...l.payments,...l.transfers].find(x=>x.id===id);if(!p||p.voided)throw Error('Already voided');p.voided=true;p.voidReason=reason.trim().slice(0,200);p.voidBy=colActor;p.voidAt=new Date().toISOString();const t=colTotals(l);if(t.held['1']<0||t.held['2']<0)throw Error('ആദ്യം ബന്ധപ്പെട്ട settlement തിരുത്തണം; balance negative ആകും.');},'Voided entry: '+id))closeM()
+}
+function colSettlementForm(){
+ if(!colMonthReady()||!colLedger.winner||colLedger.locked)return;
+ const t=colTotals();
+ modal('<h3>💸 Admin Settlement</h3><p style="font-size:.8rem;color:var(--m)">അംഗങ്ങളുടെ അടവായി വീണ്ടും കണക്കാക്കില്ല. ലഭിച്ച വ്യക്തി തുക സ്ഥിരീകരിച്ചതിന് ശേഷം മാത്രം ചേർക്കുക.</p><label>From<select id="colFrom" onchange="colSettlementDest()"><option value="1">'+esc(colAdmin('1'))+' ('+colMoney(t.held['1'])+')</option><option value="2">'+esc(colAdmin('2'))+' ('+colMoney(t.held['2'])+')</option></select></label><label>To<select id="colSetTo"></select></label><label>തുക<input id="colSetAmt" type="number" min="1" step="1"></label><label>രീതി<select id="colSetMethod" onchange="colSetMethodChange()"><option value="cash">Cash</option><option value="gpay">GPay / UPI</option></select></label><div id="colSetUPI" class="hidden"><label>UPI Transaction ID / UTR<input id="colSetUtr"></label><label>Screenshot (optional)<input id="colSetPic" type="file" accept="image/*"></label></div><label>കുറിപ്പ്<input id="colSetNote" maxlength="140"></label><button class="btn" id="colSetBtn" onclick="colSaveSettlement()">Confirm settlement</button><button class="btn o" onclick="closeM()">Cancel</button>');
+ $('colFrom').value=colActor;colSettlementDest()
+}
+function colSettlementDest(){const from=$('colFrom').value;const other=from==='1'?'2':'1';$('colSetTo').innerHTML='<option value="w">'+esc(colLedger.members[colLedger.winner].name)+' (Winner)</option><option value="'+other+'">'+esc(colAdmin(other))+'</option>';$('colSetAmt').max=colTotals().held[from]}
+function colSetMethodChange(){$('colSetUPI').classList.toggle('hidden',$('colSetMethod').value!=='gpay')}
+async function colSaveSettlement(){
+ if(!colMonthReady())return alert('Ledger LIVE ആയിരിക്കണം.');
+ const from=$('colFrom').value,to=$('colSetTo').value,amount=Number($('colSetAmt').value),method=$('colSetMethod').value,utr=method==='gpay'?colUTR($('colSetUtr').value):'',file=method==='gpay'?$('colSetPic').files[0]:null,note=$('colSetNote').value.trim(),m=colMonth,key=colKey,actor=colActor;
+ if(!Number.isInteger(amount)||amount<=0||from===to)return alert('ശരിയായ തുക / ലഭിച്ച ആൾ നൽകുക.');
+ if(method==='gpay'&&!utr)return alert('UPI Transaction ID / UTR നിർബന്ധമാണ്.');
+ if(!confirm('ലഭിച്ച വ്യക്തി തുക സ്ഥിരീകരിച്ചിട്ടുണ്ടോ?'))return;
+ const btn=$('colSetBtn');btn.disabled=true;
+ try{const r=await colReceipt(file);if(colMonth!==m||colKey!==key)return;
+  if(await colUpdate(l=>{if(colTotals(l).held[from]<amount)throw Error('കൈവശമുള്ള തുകയെക്കാൾ കൂടുതലാണ്.');if(colDuplicate(l,utr,r.hash))throw Error('Duplicate UTR / screenshot');l.transfers.push({id:colId(),from,to,amount,method,status:'confirmed',utr,note,...r,actor,at:new Date().toISOString()})},'Settlement '+colDest(from)+' → '+colDest(to)+' • '+colMoney(amount)))closeM()
+ }catch(e){alert(e.message)}finally{if(btn.isConnected)btn.disabled=false}
+}
+function colEntryRow(p,transfer=false){
+ const l=colLedger,icon=p.method==='cash'?'💵':'📱';
+ return '<div class="r" style="align-items:flex-start"><div style="min-width:0"><b>'+icon+' '+(transfer?esc(colDest(p.from))+' → '+esc(colDest(p.to)):esc(l.members[p.member]?.name||'Member')+' → '+esc(colDest(p.to)))+'</b><br><small>'+esc(colAdmin(p.actor))+' • '+esc(new Date(p.at).toLocaleDateString('en-IN'))+(p.image?' • 📷':'')+'</small><br><small style="color:'+(p.voided?'var(--m)':p.status==='pending'?'#b45309':'var(--g)')+'">'+(p.voided?'Voided':p.status==='pending'?'Verify':'Confirmed')+'</small></div><div style="text-align:right;flex-shrink:0"><b>'+colMoney(p.amount)+'</b><br><button class="btn o sm" onclick="colDetails(\''+p.id+'\')">View</button></div></div>'
+}
+function colKpi(label,value,color){return '<div class="bx" style="padding:10px;min-width:0"><small>'+label+'</small><b style="font-size:1.14rem;color:'+(color||'var(--t)')+'">'+value+'</b></div>'}
+function colView(){
+ if(!adm())return '';
+ if(!colKey||colKid!==kid){
+  return '<div class="card"><h3>🔐 Smart Collection</h3><p style="font-size:.85rem;color:var(--m);line-height:1.5">രണ്ട് അഡ്മിൻമാർക്കും ഒരേ കണക്ക്. പുതിയ shared passphrase ഉപയോഗിച്ച് ഈ കുറിയിലെ കളക്ഷൻ തുറക്കുക. പഴയ login password ഉപയോഗിക്കരുത്. Passphrase ഒരിക്കൽ സജ്ജമാക്കി രണ്ടു പേരും സ്വകാര്യമായി സൂക്ഷിക്കുക.</p><label>Admin<select id="colActor"><option value="1">Admin 1</option><option value="2">Admin 2</option></select></label><label>Collection Password<input id="colPass" type="password" minlength="8" autocomplete="off" placeholder="Minimum 8 characters"></label><button class="btn" id="colUnlockBtn" onclick="colUnlock()">Unlock / First setup</button><small>സ്ക്രീൻഷോട്ടുകളും കണക്കും encrypt ചെയ്താണ് Firebase-ൽ സൂക്ഷിക്കുന്നത്. Passphrase നഷ്ടപ്പെട്ടാൽ തിരിച്ചെടുക്കാനാകില്ല.</small></div>';
+ }
+ let h='<div class="card"><div class="r" style="padding-top:0"><div><h3 style="margin:0">💰 Smart Collection</h3><small>'+esc(colAdmin(colActor))+' • '+esc(kname)+'</small></div><button class="btn o sm" onclick="colClose()">🔒 Close</button></div><label>മാസം<select onchange="colSelectMonth(this.value)">'+colMonthOptions()+'</select></label><button class="btn o" onclick="colGroupSetup()">👥 13 / 12 ഗ്രൂപ്പ് ക്രമീകരണം</button>'+(colError?'<p style="color:#c62828;font-size:.8rem">'+esc(colError)+'</p>':'')+'</div>';
+ if(colLoading||!colLedger||!colVerifiedCfg)return h+'<div class="card">⏳ Ledger loading…</div>';
+ const l=colLedger;
+ if(!l.winner){
+  const a=data.groups.filter(g=>colGroup(g)==='1').length,b=data.groups.filter(g=>colGroup(g)==='2').length;
+  return h+'<div class="card"><h3>🏆 '+monthName(colMonth)+'</h3><div class="g2">'+colKpi(esc(colAdmin('1')),a+'/13')+colKpi(esc(colAdmin('2')),b+'/12')+'</div><p style="font-size:.82rem;margin:10px 0">ഈ മാസത്തിന്റെ കുറിയടിച്ച ആൾ തിരഞ്ഞെടുക്കുക. നിലവിലെ Member List ഉപയോഗിക്കുന്നു.</p><button class="btn" onclick="colSetupMonth()">Select winner</button></div>';
+ }
+ const t=colTotals(l),winner=l.members[l.winner]?.name||'Unknown';
+ let pc=Math.min(100,t.confirmed/COL_TARGET*100);
+ h+='<div class="card" style="background:linear-gradient(125deg,#123b25,#2E7D32);color:#fff"><small style="color:#d7f2dc">🏆 '+monthName(colMonth)+' • WINNER</small><h2 style="margin:5px 0">'+esc(winner)+'</h2><div style="font-size:1.9rem;font-weight:800">'+colMoney(COL_TARGET)+'</div><small style="color:#d7f2dc">24 × ₹20,000 • വിജയിയുടെ അടവ് ഒഴിവാക്കി</small>'+(l.locked?'<p style="margin-top:6px">🔒 CLOSED</p>':'')+'</div>';
+ h+='<div class="card"><h3>ഈ മാസത്തെ കണക്ക്</h3><div class="g2">'+colKpi('Confirmed collection',colMoney(t.confirmed),'var(--g)')+colKpi('അംഗങ്ങളിൽ ബാക്കി',colMoney(COL_TARGET-t.confirmed),'#c62828')+colKpi('Verify ചെയ്യാനുള്ളത്',colMoney(t.pending),'#b45309')+colKpi('ഇനിയും രേഖപ്പെടുത്താത്തത്',colMoney(COL_TARGET-t.confirmed-t.pending))+colKpi('Cash received',colMoney(t.cash))+colKpi('GPay received',colMoney(t.gpay))+colKpi('Winner direct payment',colMoney(t.direct))+colKpi('Winner ആകെ ലഭിച്ചത്',colMoney(t.received),'var(--g)')+colKpi('Winner ബാക്കി',colMoney(COL_TARGET-t.received),'#c62828')+colKpi('Admin കൈവശം',colMoney(t.held['1']+t.held['2']))+'</div><div class="bar"><i style="width:'+pc+'%"></i></div><small>'+pc.toFixed(1)+'% confirmed</small></div>';
+ h+='<div class="card"><h3>👥 Admin കണക്ക്</h3>'+['1','2'].map(a=>'<div style="background:var(--bg);border-radius:12px;padding:10px;margin:8px 0"><b>'+esc(colAdmin(a))+'</b><div class="r"><small>ഗ്രൂപ്പ് ലക്ഷ്യം</small><b>'+colMoney(t.targets[a])+'</b></div><div class="r"><small>ഗ്രൂപ്പ് സ്ഥിരീകരിച്ച തുക</small><b>'+colMoney(t.byGroup[a])+'</b></div><div class="r"><small>ഗ്രൂപ്പ് ബാക്കി</small><b>'+colMoney(t.targets[a]-t.byGroup[a])+'</b></div><div class="r" style="border:0"><small>ഇപ്പോൾ കൈവശമുള്ള തുക</small><b style="color:var(--g)">'+colMoney(t.held[a])+'</b></div></div>').join('')+(!l.locked?'<button class="btn" onclick="colSettlementForm()">➕ പൈസ കൈമാറ്റം / Settlement</button>':'')+'</div>';
+ const legacy=Object.keys(t.members).filter(id=>colLegacy(id)&&t.members[id].confirmed<COL_DUE).length;
+ h+='<div class="card"><h3>👤 അംഗങ്ങളുടെ അടവ്</h3>'+(legacy?'<p style="color:#b45309;font-size:.78rem;margin:6px 0">'+legacy+' പഴയ Paid മാർക്ക് ഉണ്ട്. ഇവയുടെ തുക ആരിലേക്കാണ് ലഭിച്ചതെന്ന് പരിശോധിച്ച് ചേർക്കുക; പുതിയ കണക്കിൽ സ്വയം ഉൾപ്പെടുത്തിയിട്ടില്ല.</p>':'')+'<select onchange="colSetFilter(this.value)"><option value="all"'+(colFilter==='all'?' selected':'')+'>All members</option><option value="1"'+(colFilter==='1'?' selected':'')+'>'+esc(colAdmin('1'))+'</option><option value="2"'+(colFilter==='2'?' selected':'')+'>'+esc(colAdmin('2'))+'</option><option value="due"'+(colFilter==='due'?' selected':'')+'>Pending / verify</option></select>';
+ h+=Object.entries(l.members).filter(([id,m])=>colFilter==='all'||colFilter===m.group||(colFilter==='due'&&id!==l.winner&&t.members[id]?.confirmed<COL_DUE)).map(([id,m])=>{
+  const winner=id===l.winner,row=t.members[id]||{confirmed:0,pending:0},legacyMark=colLegacy(id)&&!winner&&row.confirmed<COL_DUE;
+  return '<div class="r"><div style="min-width:0"><b>'+esc(m.name)+'</b><br><small>'+esc(colAdmin(m.group))+(winner?' • Exempt':legacyMark?' • Old Paid / reconcile':'')+'</small>'+(!winner?'<br><small>'+colMoney(row.confirmed)+' / ₹20,000'+(row.pending?' • Verify '+colMoney(row.pending):'')+'</small>':'')+'</div><div style="flex-shrink:0">'+(winner?'<span class="st on">Winner</span>':row.confirmed===COL_DUE?'<span class="st on">Paid</span>':!l.locked&&row.confirmed+row.pending<COL_DUE?'<button class="btn sm" onclick="colPaymentForm('+JSON.stringify(id).replace(/"/g,'&quot;')+')">➕ Add</button>':'<span class="st off">Verify</span>')+'</div></div>'
+ }).join('')+'</div>';
+ h+='<div class="card"><h3>🧾 Payment receipts ('+colRows(l).filter(x=>!x.voided).length+')</h3>'+(colRows(l).slice().reverse().map(x=>colEntryRow(x)).join('')||'<small>ഇതുവരെ എൻട്രികളില്ല</small>')+'</div><div class="card"><h3>💸 Settlements</h3>'+(colTransfers(l).slice().reverse().map(x=>colEntryRow(x,true)).join('')||'<small>കൈമാറ്റം രേഖപ്പെടുത്തിയിട്ടില്ല</small>')+'</div>';
+ h+='<div class="card"><h3>📄 Monthly report</h3><button class="btn gd" onclick="colReport()">Print / Save PDF + screenshots</button><button class="btn wa" onclick="colWhatsApp()">💬 Winner-ന് WhatsApp summary</button><button class="btn o" onclick="colSyncPaid()">പഴയ Paid ലിസ്റ്റിലേക്ക് സ്ഥിരീകരിച്ച അടവ് ചേർക്കുക</button><p style="font-size:.75rem;color:var(--m)">പൂർണമായി സ്ഥിരീകരിച്ച ₹20,000 അടവുകൾ മാത്രം പഴയ Paid ലിസ്റ്റിൽ ചേർക്കും. പഴയ അടവുകൾ നീക്കം ചെയ്യില്ല. തിരുത്തൽ വന്നാൽ പഴയ Paid മാർക്ക് പ്രത്യേകം പരിശോധിക്കുക.</p>'+(!l.locked?'<button class="btn o" onclick="colLockMonth()">🔒 Close month</button>':'<button class="btn o" onclick="colUnlockMonth()">🔓 Reopen month</button>')+'</div>';
+ h+='<div class="card"><h3>↻ Audit history</h3>'+((l.audit||[]).slice().reverse().map(e=>'<div class="r"><div><small>'+esc(e.action)+'</small><br><small>'+esc(colAdmin(e.actor))+' • '+esc(new Date(e.at).toLocaleString('en-IN'))+'</small></div></div>').join('')||'<small>No entries</small>')+'</div>';
+ return h;
+}
+function colSummary(){
+ const l=colLedger,t=colTotals(l);
+ return 'Mashood Thennala Kuri • '+kname+'\n'+monthName(colMonth)+'\n🏆 '+l.members[l.winner].name+'\n\nTarget: '+colMoney(COL_TARGET)+'\nConfirmed collection: '+colMoney(t.confirmed)+'\nVerification pending: '+colMoney(t.pending)+'\nMembers balance: '+colMoney(COL_TARGET-t.confirmed)+'\nDirect to winner: '+colMoney(t.direct)+'\nWinner total received: '+colMoney(t.received)+'\nWinner balance: '+colMoney(COL_TARGET-t.received)+'\n'+colAdmin('1')+' held: '+colMoney(t.held['1'])+'\n'+colAdmin('2')+' held: '+colMoney(t.held['2'])+'\n\n'+Object.entries(l.members).map(([id,m])=>m.name+' — '+(id===l.winner?'Winner (exempt)':colMoney(t.members[id].confirmed)+(t.members[id].pending?' | Verify '+colMoney(t.members[id].pending):'')+(t.members[id].confirmed<COL_DUE?' | Balance '+colMoney(COL_DUE-t.members[id].confirmed):' ✅'))).join('\n')
+}
+function colWhatsApp(){
+ if(!adm()||!colLedger?.winner)return;
+ const g=data.groups.find(g=>String(g.id)===colLedger.winner),p=String(g?.phone||'').replace(/\D/g,'');
+ if(p.length<10)return modal('<h3>Winner report</h3><p>Winner phone number ഇല്ല. Summary copy ചെയ്ത് സ്വയം share ചെയ്യാം.</p><textarea id="waCopy" readonly rows="12">'+esc(colSummary())+'</textarea><button class="btn" onclick="copyWA()">Copy</button><button class="btn o" onclick="closeM()">Close</button>');
+ waAsk(p,colSummary(),'💬 Winner summary','WhatsApp തുറന്ന് പരിശോധിച്ച് നിങ്ങൾ തന്നെ Send ചെയ്യുക. PDF/screenshots സ്വയം attach ചെയ്യാം.')
+}
+function colReport(){
+ if(!adm()||!colLedger?.winner)return;
+ const l=colLedger,t=colTotals(l),w=window.open('','_blank');if(!w)return alert('Popup അനുവദിക്കുക.');
+ const lines=Object.entries(l.members).map(([id,m])=>'<tr><td>'+esc(m.name)+'</td><td>'+esc(colAdmin(m.group))+'</td><td>'+(id===l.winner?'Exempt':colMoney(t.members[id].confirmed))+'</td><td>'+(id===l.winner?'—':colMoney(t.members[id].pending))+'</td><td>'+(id===l.winner?'—':colMoney(COL_DUE-t.members[id].confirmed))+'</td></tr>').join('');
+ const receipts=[...colRows(l),...colTransfers(l)].filter(x=>!x.voided).map(p=>'<section><b>'+esc(p.from?colDest(p.from):l.members[p.member]?.name)+' → '+esc(colDest(p.to))+' • '+colMoney(p.amount)+'</b><p>'+esc(p.method)+' • '+esc(p.status)+' • '+esc(new Date(p.at).toLocaleString('en-IN'))+(p.utr?' • UTR: '+esc(p.utr):'')+'</p>'+(p.image&&p.image.startsWith('data:image/jpeg;base64,')?'<img src="'+p.image+'">':'')+'</section>').join('');
+ w.document.write('<!doctype html><html lang="ml"><meta charset="utf-8"><title>Monthly collection report</title><style>body{font:14px system-ui,sans-serif;max-width:850px;margin:24px auto;padding:10px;color:#173b25}h1{font-size:24px}h2{font-size:19px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{padding:7px;border:1px solid #cfdcd3;text-align:left}th{background:#e5f1e7}section{border:1px solid #ddd;padding:12px;margin:12px 0;break-inside:avoid}img{display:block;max-width:100%;max-height:560px;margin:8px auto;object-fit:contain}p{margin:5px 0}pre{white-space:pre-wrap;font:inherit}@media print{button{display:none}body{margin:0}thead{display:table-header-group}}</style><body><button onclick="window.print()">Print / Save PDF</button><h1>Mashood Thennala Kuri</h1><h2>'+esc(kname)+' • '+monthName(colMonth)+'</h2><p>Winner: <b>'+esc(l.members[l.winner].name)+'</b></p><p>Target '+colMoney(COL_TARGET)+' • Confirmed '+colMoney(t.confirmed)+' • Verify '+colMoney(t.pending)+'</p><p>Direct '+colMoney(t.direct)+' • Total paid to winner '+colMoney(t.received)+' • Winner balance '+colMoney(COL_TARGET-t.received)+'</p><p>Admin balances: '+esc(colAdmin('1'))+' '+colMoney(t.held['1'])+' / '+esc(colAdmin('2'))+' '+colMoney(t.held['2'])+'</p><p>Cash '+colMoney(t.cash)+' • GPay '+colMoney(t.gpay)+'</p><h2>Member payments</h2><table><thead><tr><th>Member</th><th>Group</th><th>Confirmed</th><th>Verify</th><th>Balance</th></tr></thead><tbody>'+lines+'</tbody></table><h2>Receipts & settlements</h2>'+receipts+'<p>Private report • Generated '+esc(new Date().toLocaleString('en-IN'))+' • Voided entries excluded.</p></body></html>');
+ w.document.close()
+}
+async function colSyncPaid(){
+ if(!colMonthReady())return alert('LIVE കണക്ഷൻ വേണം.');
+ const m=colMonth,k=colKid,t=colTotals(),ids=Object.keys(t.members).filter(id=>t.members[id].confirmed===COL_DUE);
+ if(!ids.length)return alert('പുതിയ ledger-ൽ പൂർണമായി സ്ഥിരീകരിച്ച അടവുകളില്ല.');
+ if(!confirm(ids.length+' പൂർണ അടവുകൾ പഴയ Paid ലിസ്റ്റിൽ ചേർക്കണോ? നിലവിലുള്ള പഴയ മാർക്കുകൾ മാറ്റുകയോ നീക്കുകയോ ചെയ്യില്ല.'))return;
+ try{const s=await get(ref(db,'mashood_kuri_'+k+'/groups')),groups=s.val()||{},patch={};
+  for(const [dbKey,g] of Object.entries(groups))if(g&&ids.includes(String(g.id))&&!g.monthlyPayments?.[m])patch[dbKey+'/monthlyPayments/'+m]=true;
+  if(Object.keys(patch).length)await update(ref(db,'mashood_kuri_'+k+'/groups'),patch);
+  alert('✅ '+Object.keys(patch).length+' Paid marks ചേർത്തു. Existing paid marks നിലനിർത്തി.');
+ }catch(e){alert('Paid list sync failed: '+e.message)}
+}
+async function colLockMonth(){
+ const t=colTotals();
+ if(t.confirmed!==COL_TARGET||t.received!==COL_TARGET||t.held['1']!==0||t.held['2']!==0||t.pending!==0)return alert('24 പേയ്മെന്റുകളും സ്ഥിരീകരിച്ച് ₹4,80,000 വിജയിക്ക് ലഭിക്കുകയും Admin balances zero ആകുകയും ചെയ്താൽ മാത്രം Lock ചെയ്യാം.');
+ if(confirm('ഈ മാസത്തെ കണക്ക് Lock ചെയ്യണമോ?'))await colUpdate(l=>{l.locked=true},'Month closed')
+}
+async function colUnlockMonth(){if(confirm('ഈ മാസം തിരുത്താൻ വീണ്ടും തുറക്കണോ?'))await colUpdate(l=>{l.locked=false},'Month reopened',true)}
+function colSelectMonth(m){if(!getMonths().includes(m)||colBusy)return;if(colMonth===m)return;colMonth=m;colFilter='all';colListenMonth();colRedraw()}
+function colSetFilter(v){colFilter=v;colRedraw()}
+function colClose(){colStop();colRedraw()}
+V.collection=colView;
+W({colUnlock,colClose,colSelectMonth,colGroupSetup,colCountGroups,colSaveGroups,colSetupMonth,colSaveWinner,colPaymentForm,colMethodChange,colSavePayment,colDetails,colDownloadReceipt,colConfirmPayment,colVoid,colSettlementForm,colSettlementDest,colSetMethodChange,colSaveSettlement,colSetFilter,colReport,colWhatsApp,colSyncPaid,colLockMonth,colUnlockMonth});
+
 // Support shareable application link: ?apply=1 or #apply
 const isApplyMode = /[?&]apply=1|#apply/i.test(location.href);
 if(isApplyMode){
