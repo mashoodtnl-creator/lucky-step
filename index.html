@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mashood Thennala Kuri V35.1</title>
+<title>Mashood Thennala Kuri V36</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f5f7fb;--c:#fff;--t:#1e293b;--m:#666;--l:#eee;--g:#2E7D32}
@@ -47,6 +47,32 @@ input,select,textarea{width:100%;padding:11px;border-radius:16px;border:2px soli
 @keyframes fall{to{transform:translateY(220px) rotate(360deg);opacity:0}}
 #tst{position:fixed;left:10px;right:10px;top:10px;z-index:900;background:#0b1a0b;color:#ffec8b;border:2px solid #d4af37;border-radius:18px;padding:14px;font-weight:800;font-size:.9rem;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35);transform:translateY(-160%);transition:transform .35s;pointer-events:none}
 #tst.show{transform:translateY(0)}
+/* V36 member-only visual theme */
+body.member36{--g:#6436ad;--bg:#f6f3fb;--c:#fff;--t:#251b38;--m:#695c7c;--l:#e9e1f3;background:var(--bg);padding-bottom:95px}
+body.member36.dk{--g:#bda0ff;--bg:#100b1b;--c:#21172f;--t:#f6efff;--m:#bdb0cf;--l:#3d2d50}
+.member36 .w{max-width:560px;padding:12px 14px}
+.member36 .card{border:1px solid var(--l);border-radius:19px;box-shadow:0 8px 26px #39206c0b}
+.member36 .btn:not(.o):not(.wa):not(.rd){background:#6334aa;color:white}
+.member36 .btn.gd{background:#e4ba56!important;color:#26163c!important}
+.member36 .btn.o{border-color:var(--g);color:var(--g)}
+.m36head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 16px}
+.m36brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:.95rem}
+.m36mark{display:grid;place-items:center;background:linear-gradient(135deg,#2c134e,#6231a7);color:#f7d778;width:42px;height:42px;border-radius:14px;font-size:1.6rem;box-shadow:0 5px 16px #45227d33}
+.m36control{display:flex;gap:6px;align-items:center}
+.m36control button{border:1px solid var(--l);background:var(--c);color:var(--t);border-radius:12px;padding:10px;cursor:pointer}
+.m36hero{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 0,#8452c4,transparent 47%),linear-gradient(135deg,#26113f,#492071 62%,#683ca3);color:#fff;border-radius:25px;padding:22px;box-shadow:0 12px 32px #48207530;margin-bottom:14px}
+.m36hero:after{content:'';position:absolute;width:250px;height:250px;border:1px solid #f6d88a30;border-radius:50%;right:-120px;top:-90px;box-shadow:0 0 0 20px #ffffff06,0 0 0 44px #ffffff06;pointer-events:none}
+.m36identity{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.m36avatar{height:60px;width:60px;flex-shrink:0;display:grid;place-items:center;border-radius:18px;background:#fff2;color:#ffdd8c;border:1px solid #e8c875;font-weight:850;font-size:1.65rem;overflow:hidden}.m36avatar img{width:100%;height:100%;object-fit:cover}
+.m36hero h1{font-size:1.55rem;line-height:1.2;margin:4px 0;overflow-wrap:anywhere}.m36hero small{color:#e3d6f8}.m36gold{color:#fada84}.m36amount{font-size:2rem;font-weight:850;margin:3px 0 12px;letter-spacing:-.045em}.m36chip{display:inline-block;font-size:.73rem;font-weight:700;padding:5px 9px;background:#f7d77822;color:#ffe4a3;border:1px solid #f7d77844;border-radius:20px}
+.m36progress{height:8px;border-radius:9px;background:#ffffff26;overflow:hidden;margin:8px 0}.m36progress i{display:block;height:100%;background:linear-gradient(90deg,#e4af43,#ffe2a4);border-radius:9px;transition:width .5s ease}
+.m36grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.m36metric{background:var(--c);border:1px solid var(--l);border-radius:17px;padding:13px;min-width:0}.m36metric>small{color:var(--m);display:block;font-size:.74rem;line-height:1.4}.m36metric b{display:block;font-size:1.2rem;margin-top:5px;overflow-wrap:anywhere}
+.m36actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.m36actions button{background:var(--bg);border:1px solid var(--l);color:var(--t);border-radius:14px;min-height:77px;padding:9px 4px;cursor:pointer;font-size:.78rem;font-weight:700}.m36actions button b{display:block;font-size:1.4rem;margin-bottom:4px;color:var(--g)}
+.m36months{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:13px 0}.m36month{padding:9px 3px;background:var(--bg);border:1px solid var(--l);border-radius:11px;text-align:center;font-size:.65rem;color:var(--m)}.m36month b{display:block;font-size:.9rem;color:var(--t);margin-bottom:3px}.m36month.paid{background:#21754b18;border-color:#37a26a66;color:#278252}.member36.dk .m36month.paid{color:#9cf1c0}.m36month.pending{border-color:#d8a64f;color:#a65d03}.member36.dk .m36month.pending{color:#ffcf86}
+.m36winner{background:linear-gradient(125deg,#32204e,#60398c)!important;color:white;position:relative;overflow:hidden;padding:19px!important}.m36winner small{color:#ecdcfb}.m36winner h2{font-size:1.3rem;color:#ffdf8b;margin:8px 0 2px}.m36winner .spark{position:absolute;font-size:1.1rem;opacity:.8;animation:m36spark 2.7s ease-in-out 2;pointer-events:none}@keyframes m36spark{0%,100%{transform:translateY(0) rotate(0);opacity:.4}50%{transform:translateY(-18px) rotate(45deg);opacity:1}}
+.m36nav{position:fixed;z-index:8;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);display:grid;grid-template-columns:repeat(5,1fr);background:var(--c);border:1px solid var(--l);box-shadow:0 -9px 24px #39206c17;border-radius:22px 22px 0 0;padding:8px 5px max(9px,env(safe-area-inset-bottom))}.m36nav button{background:transparent;border:0;color:var(--m);padding:8px 2px;border-radius:12px;cursor:pointer;font-size:.7rem}.m36nav button b{font-size:1.22rem;display:block;margin-bottom:3px}.m36nav button.active{background:#7c46b51c;color:var(--g);font-weight:800}
+.m36label{color:var(--m);font-size:.78rem}.m36heading{font-size:1.15rem;font-weight:800;margin:0 0 12px}.m36count{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.m36count div{background:var(--bg);padding:10px 3px;border-radius:12px;text-align:center;font-size:1.2rem;font-weight:800;color:var(--g)}.m36count small{display:block;font-size:.65rem;color:var(--m);margin-top:3px}
+@media(prefers-reduced-motion:reduce){.m36winner .spark{animation:none}.m36progress i{transition:none}}
+
 </style></head>
 <body>
 <div class="w" id="app"><div class="card" style="text-align:center;margin-top:40px"><div style="font-size:2.5rem">🪙</div><h3>Mashood Thennala Kuri</h3><p>⏳ Loading...</p><p style="font-size:.8rem;color:#c62828;margin-top:8px">ഇത് മാറുന്നില്ലെങ്കിൽ ഫയൽ Chrome ബ്രൗസറിൽ (ഇന്റർനെറ്റ് ഓൺ ആക്കി) തുറക്കുക.</p></div></div>
@@ -91,11 +117,12 @@ function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(
 const cv=document.createElement('canvas');cv.width=cv.height=500;cv.style.cssText='width:100%;border-radius:50%;border:4px solid #2E7D32;background:#f0f0f0;display:block';
 function draw(force){
  if(spinning)return;const a=document.activeElement;if(!force&&a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('app').contains(a))return;
- $('app').innerHTML=role?shell():login();
+ document.body.classList.toggle('member36',!!role&&!adm());
+ $('app').innerHTML=role?(adm()?shell():v36Shell()):login();
  if(tab==='wheel'&&role&&$('wh')){$('wh').appendChild(cv);drawWheel(rot)}
  const qb=$('qr'),u=data.upi,g=meG();if(qb&&u&&u.id&&g&&window.QRCode)new QRCode(qb,{text:'upi://pay?pa='+u.id+'&pn='+(u.name||'Kuri')+'&am='+(g.amount||20000)+'&cu=INR&tn=Kuri',width:180,height:180});
  fresh=false;tick()}
-function login(){return '<div style="min-height:90vh;display:flex;align-items:center"><div class="card" style="width:100%;text-align:center"><div style="font-size:3rem">🪙</div><h2 style="color:var(--g)">Mashood Thennala Kuri</h2><p style="font-size:.8rem;color:var(--m);margin-bottom:10px">V35.1 • Live</p><select id="lr" onchange="setRole(this.value)"><option value="admin"'+(lrole==='admin'?' selected':'')+'>👑 Admin</option><option value="member"'+(lrole==='member'?' selected':'')+'>👤 Member</option></select>'+(lrole==='admin'?'<select id="lk">'+KS.map(k=>'<option value="'+k+'"'+(k===kid?' selected':'')+'>Kuri '+k.split('_')[1]+'</option>').join('')+'</select><input id="lp" type="password" placeholder="Admin Password">':'<input id="lp" type="password" maxlength="4" inputmode="numeric" placeholder="ഫോൺ നമ്പറിന്റെ അവസാന 4 അക്കം">')+'<button class="btn" onclick="login()">🔓 Login</button><div id="lm" style="color:#c62828;font-weight:700;min-height:20px"></div><hr style="margin:18px 0;border:none;border-top:1px solid var(--l)"><button class="btn o" onclick="showApply()">📝 Apply to Join (New Member)</button></div></div>'}
+function login(){return '<div style="min-height:90vh;display:flex;align-items:center"><div class="card" style="width:100%;text-align:center"><div style="font-size:3rem">🪙</div><h2 style="color:var(--g)">Mashood Thennala Kuri</h2><p style="font-size:.8rem;color:var(--m);margin-bottom:10px">V36 • Premium Member</p><select id="lr" onchange="setRole(this.value)"><option value="admin"'+(lrole==='admin'?' selected':'')+'>👑 Admin</option><option value="member"'+(lrole==='member'?' selected':'')+'>👤 Member</option></select>'+(lrole==='admin'?'<select id="lk">'+KS.map(k=>'<option value="'+k+'"'+(k===kid?' selected':'')+'>Kuri '+k.split('_')[1]+'</option>').join('')+'</select><input id="lp" type="password" placeholder="Admin Password">':'<input id="lp" type="password" maxlength="4" inputmode="numeric" placeholder="ഫോൺ നമ്പറിന്റെ അവസാന 4 അക്കം">')+'<button class="btn" onclick="login()">🔓 Login</button><div id="lm" style="color:#c62828;font-weight:700;min-height:20px"></div><hr style="margin:18px 0;border:none;border-top:1px solid var(--l)"><button class="btn o" onclick="showApply()">📝 Apply to Join (New Member)</button></div></div>'}
 const adm=()=>role==='admin';
 function shell(){
  const pr=reqs().filter(x=>x.s==='p').length;
@@ -127,10 +154,10 @@ wheel(){const E=elig();
 upi(){const u=data.upi||{},rq=reqs();let h='';
  if(adm()){const pend=rq.filter(x=>x.s==='p'),np=data.groups.map((g,i)=>[g,i]).filter(a=>!paid(a[0]));
   h+='<div class="card"><h3>🏦 UPI Settings</h3><input id="ui" placeholder="UPI ID" value="'+esc(u.id||'')+'"><input id="un" placeholder="Payee name" value="'+esc(u.name||'')+'"><button class="btn" onclick="saveUpi()">💾 Save UPI</button></div>';
-  h+='<div class="card"><h3>🔔 Payment Requests ('+pend.length+')</h3>'+(pend.map(x=>'<div class="r"><span><b>'+esc(x.n)+'</b><br><small>'+x.m+' • ₹'+x.a+'</small></span><span><button class="p pd" onclick="okR(\''+x.id+'\')">✅ Approve</button> <button class="p pn" onclick="noR(\''+x.id+'\')">✖</button></span></div>').join('')||'<small>പുതിയ റിക്വസ്റ്റ് ഇല്ല</small>')+'</div>';
+  h+='<div class="card"><h3>🔔 Payment Requests ('+pend.length+')</h3>'+(pend.map(x=>'<div class="r"><span><b>'+esc(x.n)+'</b><br><small>'+x.m+' • ₹'+x.a+'</small></span><span><button class="p pd" onclick="okR(\''+x.id+'\')">'+(x.v===36?'🔍 Review':'✅ Approve')+'</button> <button class="p pn" onclick="noR(\''+x.id+'\')">✖</button></span></div>').join('')||'<small>പുതിയ റിക്വസ്റ്റ് ഇല്ല</small>')+'</div>';
   h+='<div class="card"><h3>⏳ Pending ('+np.length+')</h3><button class="btn wa" onclick="bulkWA()">📢 Bulk WA</button>'+np.map(a=>'<div class="r"><b>'+esc(a[0].mainName)+'</b><span><button class="p" style="background:#25D366" onclick="waOne('+a[1]+',1)">💬</button> <button class="p pd" onclick="tgm('+a[1]+')">✅ Paid</button></span></div>').join('')+'</div>';
   h+='<div class="card"><h3>🔳 Create QR (Scanner)</h3><input id="qa" type="number" min="0" max="1000000" step="1000" placeholder="Amount (ഉദാ: 20000)" value="20000"><button class="btn gd" onclick="makeQR()">🔳 QR Create</button><div id="aqr" style="display:flex;justify-content:center;margin:10px 0"></div><button class="btn o" onclick="saveQR()">⬇ QR Image Save</button></div><div class="card"><h3>📤 Export</h3><button class="btn gd" onclick="csv()">CSV Ledger</button><button class="btn o" onclick="pdf()">PDF / Print</button></div>'}
- else{const g=meG();if(g){h+='<div class="card" style="text-align:center"><h3>💳 Pay Now - ₹'+(g.amount||20000)+'</h3>'+(paid(g)?'<b style="color:var(--g)">✅ ഈ മാസം Paid</b>':(u.id?'<div id="qr" style="display:flex;justify-content:center;margin:10px 0"></div><b>'+esc(u.id)+'</b><button class="btn o" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(u.id)+'\');alert(\'Copied\')">📋 Copy UPI</button><a class="btn" href="upi://pay?pa='+encodeURIComponent(u.id)+'&pn='+encodeURIComponent(u.name||'Kuri')+'&am='+(g.amount||20000)+'&cu=INR&tn=Kuri">📲 UPI App തുറക്കുക</a><button class="btn gd" onclick="iPaid()">✅ ഞാൻ അടച്ചു (I Paid)</button>':'<small>UPI ഇതുവരെ സജ്ജമാക്കിയിട്ടില്ല</small>'))+'</div>';
+ else{const g=meG();if(g){h+='<div class="card" style="text-align:center"><h3>💳 Pay Now - ₹'+(g.amount||20000)+'</h3>'+(paid(g)?'<b style="color:var(--g)">✅ ഈ മാസം Paid</b>':(u.id?'<div id="qr" style="display:flex;justify-content:center;margin:10px 0"></div><b>'+esc(u.id)+'</b><button class="btn o" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+esc(u.id)+'\');alert(\'Copied\')">📋 Copy UPI</button><a class="btn" href="upi://pay?pa='+encodeURIComponent(u.id)+'&pn='+encodeURIComponent(u.name||'Kuri')+'&am='+(g.amount||20000)+'&cu=INR&tn=Kuri">📲 UPI App തുറക്കുക</a><button class="btn gd" onclick="v36ReceiptForm()">✅ Upload payment proof</button>':'<small>UPI ഇതുവരെ സജ്ജമാക്കിയിട്ടില്ല</small>'))+'</div>';
   h+='<div class="card"><h3>🔔 Notifications</h3>'+(rq.filter(x=>x.gid===g.id).sort((a,b)=>(b.t||'').localeCompare(a.t||'')).slice(0,6).map(x=>'<div class="r"><span>'+x.m+' • ₹'+x.a+'</span><b>'+(x.s==='ok'?'✅ അംഗീകരിച്ചു':x.s==='no'?'❌ നിരസിച്ചു':'⏳ പരിശോധനയിൽ')+'</b></div>').join('')||'<small>അറിയിപ്പുകൾ ഇല്ല</small>')+'</div>'}}
  return h},
 notif(){const allJoins=Object.entries(joinReqs).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));
@@ -147,7 +174,7 @@ notif(){const allJoins=Object.entries(joinReqs).sort((a,b)=>(b[1].date||'').loca
   approved.forEach(([id,r])=>{h+=V.joinCard(id,r,false)});
  }
  if(payReqs.length){h+='<h3 style="margin-top:16px">💳 Payment Requests ('+payReqs.length+')</h3>';
-  payReqs.forEach(x=>{h+='<div class="r"><span><b>'+esc(x.n)+'</b><br><small>'+x.m+' • ₹'+x.a+'</small></span><span><button class="p pd" onclick="okR(\''+x.id+'\')">✅</button> <button class="p pn" onclick="noR(\''+x.id+'\')">✖</button></span></div>'});
+  payReqs.forEach(x=>{h+='<div class="r"><span><b>'+esc(x.n)+'</b><br><small>'+x.m+' • ₹'+x.a+'</small></span><span><button class="p pd" onclick="okR(\''+x.id+'\')">'+(x.v===36?'🔍 Review':'✅')+'</button> <button class="p pn" onclick="noR(\''+x.id+'\')">✖</button></span></div>'});
  }
  const lg=Object.entries(logins).sort((a,b)=>(b[1].t||'').localeCompare(a[1].t||'')).slice(0,10);
  if(lg.length){h+='<h3 style="margin-top:16px">👤 Recent Member Logins</h3>';
@@ -183,7 +210,7 @@ rules(){return '<div class="card"><h3>📜 Rules</h3><div style="white-space:pre
 set(){return '<div class="card"><h3>📅 Next Kuri Date</h3><input type="date" id="kd" value="'+esc(data.nextKuriDate||'')+'"><button class="btn gd" onclick="setDate()">📌 Set Date</button></div><div class="card"><h3>👥 WhatsApp Group Link</h3><input id="gl" placeholder="https://chat.whatsapp.com/..." value="'+esc(data.waGroupLink||'')+'"><button class="btn wa" onclick="saveGl()">💾 Save</button></div><div class="card"><h3>📝 Application Form Link</h3><p style="font-size:.8rem;color:var(--m);margin-bottom:8px">Share this link. When someone fills & submits the form, it will appear in <b>🔔 Notif</b> tab live.</p><input id="applyLink" readonly value="'+esc((location.href.split('?')[0].split('#')[0])+'?apply=1')+'"><button class="btn gd" onclick="copyApplyLink()">📋 Copy Application Link</button></div><div class="card"><h3>⚙️ Paid → WhatsApp</h3><p style="font-size:.78rem;color:var(--m);margin-bottom:6px">Paid ടിക്ക് ചെയ്യുമ്പോൾ WhatsApp മെസേജ് ചോദിക്കണോ?</p><button class="btn '+(localStorage.askWA==='0'?'o':'')+'" onclick="toggleAskWA()">'+(localStorage.askWA==='0'?'🔕 ഓഫ് — ഓൺ ചെയ്യുക':'🔔 ഓൺ — ഓഫ് ചെയ്യുക')+'</button><p style="font-size:.7rem;color:var(--m);margin-top:8px">ℹ️ ഒരു വെബ് പേജിന് സ്വയം WhatsApp അയക്കാൻ സാധിക്കില്ല — ഓരോ മെസേജും ഒരു ക്ലിക്കിൽ WhatsApp തുറന്ന് അയക്കുന്നു. പൂർണ ഓട്ടോമാറ്റിക് അയക്കലിന് WhatsApp Business API / Twilio പോലുള്ള സർവീസും ഒരു ബാക്കെൻഡും വേണം.</p></div><div class="card"><h3>🔔 ബ്രൗസർ നോട്ടിഫിക്കേഷൻ</h3><button class="btn" onclick="notifPerm()">🔔 നോട്ടിഫിക്കേഷൻ ഓൺ ചെയ്യുക</button></div><div class="card"><h3>🚪 പിന്മാറ്റം — കട്ട്</h3><input id="ecm" type="number" min="1" max="12" value="'+(data.exitCutMonths||1)+'"><button class="btn gd" onclick="setCut()">💾 Save</button><p style="font-size:.72rem;color:var(--m)">ഒരു മാസത്തെ തുക ₹'+(20000*(data.exitCutMonths||1)).toLocaleString('en-IN')+' കട്ട് ചെയ്യും. ബാക്കി കുറി അവസാനിക്കുമ്പോൾ തിരികെ നൽകും.</p></div>'}};
 
 /* ===== ACTIONS ===== */
-function tick(){const e=$('cd1');if(!e)return;const d=data.nextKuriDate;if(!d){$('cds').textContent='📅 തീയതി സജ്ജമാക്കിയിട്ടില്ല';return}const df=new Date(d+'T00:00:00')-new Date();if(df<=0){e.textContent='🎉';$('cd2').textContent=$('cd3').textContent=$('cd4').textContent='00';$('cds').textContent='ഇന്ന് കുറി ദിവസം!';return}
+function tick(){const e=$('cd1');if(!e)return;const d=data.nextKuriDate;if(!d){$('cds').textContent='📅 തീയതി സജ്ജമാക്കിയിട്ടില്ല';return}const df=new Date(d+'T00:00:00')-new Date();if(df<=0&&role&&!adm()&&new Date(d+'T00:00:00').toDateString()!==new Date().toDateString()){e.textContent='00';$('cd2').textContent='00';$('cd3').textContent='00';$('cd4').textContent='00';$('cds').textContent='Last scheduled date: '+d;return}if(df<=0){e.textContent='🎉';$('cd2').textContent=$('cd3').textContent=$('cd4').textContent='00';$('cds').textContent='ഇന്ന് കുറി ദിവസം!';return}
  const z=n=>String(n).padStart(2,'0'),D=Math.floor(df/864e5);e.innerHTML=z(D)+'<small>DAYS</small>';$('cd2').innerHTML=z(Math.floor(df%864e5/36e5))+'<small>HRS</small>';$('cd3').innerHTML=z(Math.floor(df%36e5/6e4))+'<small>MIN</small>';$('cd4').innerHTML=z(Math.floor(df%6e4/1e3))+'<small>SEC</small>';$('cds').textContent='📅 '+d}
 setInterval(tick,1000);
 W({draw,MKF,setPm(v){pm=v;draw(true)},setRole(v){lrole=v;draw(true)},
@@ -327,11 +354,11 @@ body{font-family:'Inter',system-ui,sans-serif;color:#1a1a2e;background:#faf9f6;p
  copyApplyLink(){const el=$('applyLink');if(!el)return;el.select();el.setSelectionRange(0,99999);navigator.clipboard?navigator.clipboard.writeText(el.value).then(()=>alert('✅ Link copied! Share it via WhatsApp / SMS')).catch(()=>alert('Copy: '+el.value)):alert('Copy this link:\n'+el.value)},
  saveUpi(){const i=$('ui').value.trim();if(!i)return alert('UPI ID ഇടുക');data.upi={id:i,name:$('un').value.trim()};save();alert('✅ Saved')},
  iPaid(){const g=meG();if(!g||paid(g))return;if(reqs().some(r=>r.gid===g.id&&r.m===MKF()&&r.s==='p'))return alert('റിക്വസ്റ്റ് ഇതിനകം അയച്ചു');set(ref(db,'mashood_ext/'+kid+'/req/r'+Math.random().toString(36).slice(2,9)),{gid:g.id,n:g.mainName,m:MKF(),a:g.amount||20000,t:new Date().toISOString(),s:'p'});alert('✅ Admin-ന് അയച്ചു')},
- okR(id){const r=ext[id],g=r&&data.groups.find(x=>x.id===r.gid);if(!g)return;g.monthlyPayments[r.m]=true;save();set(ref(db,'mashood_ext/'+kid+'/req/'+id+'/s'),'ok');setTimeout(function(){window.paidWA(g,r.m)},260)},
- noR(id){set(ref(db,'mashood_ext/'+kid+'/req/'+id+'/s'),'no')},
+ okR(id){if(!adm())return;if(ext[id]?.v===36)return v36ReviewReceipt(id);const r=ext[id],g=r&&data.groups.find(x=>x.id===r.gid);if(!g)return;g.monthlyPayments[r.m]=true;save();set(ref(db,'mashood_ext/'+kid+'/req/'+id+'/s'),'ok');setTimeout(function(){window.paidWA(g,r.m)},260)},
+ noR(id){if(!adm())return;if(ext[id]?.v===36)return v36ReviewReceipt(id);set(ref(db,'mashood_ext/'+kid+'/req/'+id+'/s'),'no')},
  csv(){const rows=[['Member','Phone','Month/Date','Type','Amount']];data.groups.forEach(g=>{Object.keys(g.monthlyPayments).sort().forEach(m=>{if(g.monthlyPayments[m])rows.push([g.mainName,g.phone||'',m,'Paid',g.amount||20000])});g.payouts.forEach(p=>rows.push([g.mainName,g.phone||'',p.date,'Payout',p.amount]))});dl(new Blob(['\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}),'kuri-ledger.csv')},
  pdf(){adminPDF()},
- memberPDF(){const g=meG();if(!g)return alert('Member not found');printMemberPDF(g)},
+ memberPDF(){if(role&&!adm())return v36Statement();const g=meG();if(!g)return alert('Member not found');printMemberPDF(g)},
  adminPDF(){const months=getMonths(),w=window.open('','_blank');if(!w)return;
   let rows=data.groups.map((g,i)=>{const pc=months.filter(m=>paid(g,m)).length;return '<tr><td style="text-align:center">'+(i+1)+'</td><td><b>'+esc(g.mainName)+'</b></td><td>'+esc(g.phone||'-')+'</td><td style="text-align:center">'+pc+'/25</td><td style="text-align:right">₹'+(pc*20000).toLocaleString('en-IN')+'</td><td style="text-align:center">'+(paid(g)?'<span style="color:#2E7D32;font-weight:700">PAID</span>':'<span style="color:#c62828;font-weight:700">UNPAID</span>')+'</td></tr>'}).join('');
   w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Mashood Thennala Kuri - Full Report</title>
@@ -723,7 +750,9 @@ function colSetupMonth(){
  if(!colMonthReady())return alert('Ledger LIVE ആയിരിക്കണം.');
  if(colLedger.winner)return alert('ഈ മാസം ഇതിനകം ആരംഭിച്ചു.');
  const gs=data.groups;
- if(gs.length!==25||gs.filter(g=>colGroup(g)==='1').length!==13||gs.filter(g=>colGroup(g)==='2').length!==12||gs.some(g=>Number(g.amount||20000)!==20000))return alert('25 അംഗങ്ങൾ × ₹20,000, 13/12 ഗ്രൂപ്പ് ക്രമീകരണം ആദ്യം പൂർത്തിയാക്കണം.');
+ if(gs.length!==25||gs.filter(g=>colGroup(g)==='1').length!==13||gs.filter(g=>colGroup(g)==='2').length!==12)return alert('25 അംഗങ്ങൾ: 13/12 ഗ്രൂപ്പ് ക്രമീകരണം പരിശോധിക്കുക.');
+ const different=gs.filter(g=>Number(g.amount||20000)!==COL_DUE);
+ if(different.length&&!confirm('പഴയ Member List തുക വ്യത്യാസമുള്ളവർ: '+different.map(g=>g.mainName+' (₹'+g.amount+')').join(', ')+'\nCollection മാത്രം ഓരോ അംഗത്തിനും ₹20,000 ആയി തുടരട്ടേ? പഴയ തുക മാറ്റില്ല.'))return;
  modal('<h3>🏆 '+monthName(colMonth)+' — കുറിയടിച്ച ആൾ</h3><p style="font-size:.8rem;color:var(--m)">വിജയിയുടെ ₹20,000 ഒഴിവാക്കിയാൽ 24 × ₹20,000 = ₹4,80,000. പേര് ശരിയായി പരിശോധിക്കുക.</p><select id="colWinner"><option value="">Select winner</option>'+gs.map(g=>'<option value="'+colAttr(g.id)+'">'+esc(g.mainName)+' • '+esc(colAdmin(colGroup(g)))+'</option>').join('')+'</select><button class="btn" onclick="colSaveWinner()">Confirm winner</button><button class="btn o" onclick="closeM()">Cancel</button>');
 }
 async function colSaveWinner(){
@@ -827,6 +856,7 @@ function colView(){
  }
  let h='<div class="card"><div class="r" style="padding-top:0"><div><h3 style="margin:0">💰 Smart Collection</h3><small>'+esc(colAdmin(colActor))+' • '+esc(kname)+'</small></div><button class="btn o sm" onclick="colClose()">🔒 Close</button></div><label>മാസം<select onchange="colSelectMonth(this.value)">'+colMonthOptions()+'</select></label><button class="btn o" onclick="colGroupSetup()">👥 13 / 12 ഗ്രൂപ്പ് ക്രമീകരണം</button>'+(colError?'<p style="color:#c62828;font-size:.8rem">'+esc(colError)+'</p>':'')+'</div>';
  if(colLoading||!colLedger||!colVerifiedCfg)return h+'<div class="card">⏳ Ledger loading…</div>';
+ h+=v36ReceiptInbox();
  const l=colLedger;
  if(!l.winner){
   const a=data.groups.filter(g=>colGroup(g)==='1').length,b=data.groups.filter(g=>colGroup(g)==='2').length;
@@ -888,6 +918,210 @@ function colSetFilter(v){colFilter=v;colRedraw()}
 function colClose(){colStop();colRedraw()}
 V.collection=colView;
 W({colUnlock,colClose,colSelectMonth,colGroupSetup,colCountGroups,colSaveGroups,colSetupMonth,colSaveWinner,colPaymentForm,colMethodChange,colSavePayment,colDetails,colDownloadReceipt,colConfirmPayment,colVoid,colSettlementForm,colSettlementDest,colSetMethodChange,colSaveSettlement,colSetFilter,colReport,colWhatsApp,colSyncPaid,colLockMonth,colUnlockMonth});
+
+/* V36 member dashboard and encrypted receipt workflow.
+   No change to the V35 ledger encryption context or existing data paths. */
+const v36Money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const v36Mine=g=>reqs().filter(r=>String(r.gid)===String(g.id));
+const v36Request=(g,m)=>v36Mine(g).filter(r=>r.m===m).sort((a,b)=>String(b.t||'').localeCompare(String(a.t||'')))[0];
+function v36Stats(g){
+ const months=getMonths(),done=months.filter(m=>paid(g,m)),n=done.length,amount=Number(g.amount||COL_DUE);
+ const current=MKF(),started=months.filter(m=>m<=current).length;
+ return {months,done,n,amount,started,pending:months.filter(m=>m<=current&&!paid(g,m)).length,percent:Math.round(n/months.length*100)};
+}
+function v36State(g,m){
+ const r=v36Request(g,m);
+ if(paid(g,m))return {label:'Paid',cls:'paid',icon:'✓'};
+ if(r?.s==='ok')return {label:'Verified — Paid mark pending',cls:'pending',icon:'✓'};
+ if(r?.s==='p')return {label:'Verification pending',cls:'pending',icon:'…'};
+ if(r?.s==='no')return {label:'Rejected'+(r.reason?' — '+r.reason:' / contact admin'),cls:'pending',icon:'!'};
+ if(m>MKF())return {label:'Upcoming',cls:'',icon:'·'};
+ return {label:'Not marked paid',cls:'',icon:'—'};
+}
+function v36Avatar(g){
+ const name=String(g.mainName||'Member').trim(),initial=Array.from(name)[0]||'M';
+ const photo=typeof g.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(g.photo)?g.photo:'';
+ return '<span class="m36avatar">'+(photo?'<img alt="Member photo" src="'+photo+'">':esc(initial.toUpperCase()))+'</span>';
+}
+function v36Header(){
+ return '<header class="m36head"><div class="m36brand"><span class="m36mark">♛</span><div>Mashood Thennala Kuri<br><small class="m36label">'+esc(kname)+' • '+(conn?'● Live':'○ Offline')+'</small></div></div><div class="m36control"><button aria-label="Toggle dark mode" onclick="dark()">◐</button><button aria-label="Logout" onclick="logout()">↪</button></div></header>';
+}
+function v36Nav(){
+ return '<nav class="m36nav" aria-label="Member navigation">'+[['home','⌂','Home'],['upi','₹','Pay'],['hist','◷','History'],['wheel','◉','Wheel'],['profile','♙','Profile']].map(([t,i,n])=>'<button class="'+(tab===t?'active':'')+'" onclick="go(\''+t+'\')"><b>'+i+'</b>'+n+'</button>').join('')+'</nav>';
+}
+function v36Journey(g){
+ return '<section class="card"><h3 class="m36heading">My Kuri Journey</h3><div class="m36months">'+getMonths().map((m,i)=>{const st=v36State(g,m);return '<div class="m36month '+st.cls+'" title="'+colAttr(st.label)+'"><b>'+st.icon+' '+(i+1)+'</b>'+esc(monthName(m))+'</div>'}).join('')+'</div><small class="m36label">✓ Paid marked by admin · … Verification pending · · Upcoming</small></section>';
+}
+function v36Home(){
+ const g=meG();if(!g)return '<div class="card">Member details loading…</div>';
+ const s=v36Stats(g),st=v36State(g,MKF()),last=data.allWinners.at(-1),name=String(g.mainName||'Member');
+ return '<section class="m36hero"><div class="m36identity">'+v36Avatar(g)+'<div><small>സ്വാഗതം · Welcome</small><h1>'+esc(name)+'</h1><span class="m36chip">Member ID: '+esc(String(g.id||'—'))+'</span></div></div><div style="margin-top:20px"><small>Monthly contribution</small><div class="m36amount m36gold">'+v36Money(s.amount)+'</div><div style="display:flex;justify-content:space-between;gap:8px"><small>Admin-marked payment progress</small><b>'+s.n+'/'+s.months.length+'</b></div><div class="m36progress"><i style="width:'+s.percent+'%"></i></div><small>'+s.percent+'% · '+esc(st.label)+' · '+esc(monthName(MKF()))+'</small></div></section>'+
+ '<div class="m36grid"><div class="m36metric"><small>ഈ മാസം</small><b>'+esc(st.label)+'</b></div><div class="m36metric"><small>Paid-marked months</small><b>'+s.n+' / 25</b></div><div class="m36metric"><small>അടവ് മാർക്ക് ചെയ്യാത്ത കഴിഞ്ഞ / ഈ മാസങ്ങൾ</small><b>'+s.pending+'</b></div><div class="m36metric"><small>Standard winner payout</small><b>'+v36Money(COL_TARGET)+'</b></div></div>'+
+ '<section class="card"><h3 class="m36heading">Quick actions</h3><div class="m36actions"><button onclick="go(\'upi\')"><b>₹</b>Pay / Receipt</button><button onclick="v36ReceiptForm()"><b>↥</b>Upload proof</button><button onclick="go(\'hist\')"><b>◷</b>History</button><button onclick="go(\'wheel\')"><b>◉</b>Lucky Wheel</button><button onclick="v36Statement()"><b>⇩</b>Statement</button><button onclick="go(\'profile\')"><b>♙</b>Member card</button></div></section>'+
+ '<section class="card"><h3 class="m36heading">അടുത്ത കുറി ദിവസം</h3><div class="m36count"><div id="cd1">--</div><div id="cd2">--</div><div id="cd3">--</div><div id="cd4">--</div></div><p id="cds" class="m36label" style="margin-top:9px"></p></section>'+
+ (last?'<section class="card m36winner"><span class="spark" style="right:25px;top:30px">✦</span><span class="spark" style="right:70px;top:25px;animation-delay:.3s">✧</span><small>🏆 '+(last.mainName===g.mainName?'Congratulations!':'അവസാന വിജയി')+'</small><h2>'+esc(last.mainName||'—')+'</h2><small>'+esc(last.date||'')+'</small></section>':'')+
+ v36Journey(g)+'<p class="m36label" style="padding:5px 3px">Paid marks are not bank statements. Winner exemption and partial cash payments are reconciled by the admin.</p>';
+}
+function v36Profile(){
+ const g=meG();if(!g)return '<div class="card">Member details loading…</div>';
+ return '<section class="m36hero"><div class="m36identity">'+v36Avatar(g)+'<div><small>DIGITAL MEMBER CARD</small><h1>'+esc(g.mainName)+'</h1><span class="m36chip">'+esc(kname)+'</span></div></div><div style="margin-top:20px"><small>Member ID</small><p style="font-weight:800;overflow-wrap:anywhere">'+esc(String(g.id||'—'))+'</p></div><div style="margin-top:10px"><small>Phone (last four digits)</small><p>•••• '+esc(l4(g.phone))+'</p></div></section><section class="card"><button class="btn" onclick="v36Statement()">Download / Print statement</button><button class="btn o" onclick="dark()">Toggle dark mode</button><button class="btn o" onclick="go(\'members\')">Member list</button><button class="btn o" onclick="go(\'rules\')">Rules</button>'+(data.waGroupLink&&/^https:\/\/chat\.whatsapp\.com\//.test(data.waGroupLink)?'<a class="btn wa" href="'+colAttr(data.waGroupLink)+'" target="_blank" rel="noopener">WhatsApp group</a>':'')+'</section>';
+}
+function v36History(){
+ const g=meG();if(!g)return '<div class="card">Member details loading…</div>';
+ return v36Journey(g)+'<section class="card"><h3 class="m36heading">Payment history</h3>'+getMonths().map(m=>{const st=v36State(g,m);return '<div class="r"><span>'+esc(monthName(m))+'</span><b>'+esc(st.label)+'</b></div>'}).join('')+'<button class="btn gd" onclick="v36Statement()">Print / Save PDF</button></section><section class="card"><h3 class="m36heading">Winner history</h3>'+data.allWinners.slice().reverse().map(w=>'<div class="r"><b>'+esc(w.mainName)+'</b><small>'+esc(w.date||'')+'</small></div>').join('')+'</section>';
+}
+function v36Statement(){
+ const g=meG();if(!g||adm())return;const s=v36Stats(g),w=window.open('','_blank');if(!w)return alert('Allow popups to print your statement.');
+ const rows=s.months.map((m,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(monthName(m))+'</td><td>'+esc(v36State(g,m).label)+'</td></tr>').join('');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Member statement</title><style>body{font:14px system-ui;color:#251b38;margin:26px;max-width:760px}header{background:#372052;color:white;padding:20px;border-radius:12px}h1{font-size:23px}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}th{background:#eee7f8}button{padding:8px 15px;margin:12px 0}@media print{button{display:none}}</style></head><body><header><h1>Mashood Thennala Kuri</h1><p>Member payment statement · '+esc(kname)+'</p><b>'+esc(g.mainName)+'</b><p>Member ID '+esc(String(g.id))+'</p></header><button onclick="window.print()">Print / Save PDF</button><p>Monthly contribution: '+v36Money(s.amount)+' · Admin-marked months: '+s.n+'/25</p><table><thead><tr><th>#</th><th>Month</th><th>Recorded status</th></tr></thead><tbody>'+rows+'</tbody></table><small>Generated '+esc(new Date().toLocaleString('en-IN'))+'. Status reflects recorded admin marks and receipt reviews; not a bank statement. Winner exemptions and partial payments require admin reconciliation.</small></body></html>');w.document.close()
+}
+function v36Shell(){
+ const g=meG();
+ return v36Header()+(tab==='home'?v36Home():tab==='profile'?v36Profile():tab==='hist'?v36History():tab==='upi'?(g?'<section class="card"><h3 class="m36heading">Upload GPay receipt</h3><p class="m36label">Send only to your designated admin. Upload proof after payment; admin must verify the actual credit.</p><button class="btn" onclick="v36ReceiptForm()">Upload screenshot</button></section>':'')+V.upi():(V[tab]||v36Home)())+v36Nav();
+}
+/* Hybrid encryption: public RSA key for submissions, private JWK only in
+   password-encrypted Collection settings. No cleartext image or UTR in RTDB. */
+const v36PubPath=k=>'mashood_ext/'+k+'/receipt_v36_public';
+const v36ReqPath=(k,id)=>'mashood_ext/'+k+'/req/'+id;
+const v36Aad=(k,id,gid,m)=>new TextEncoder().encode('Kuri receipt V36|'+k+'|'+id+'|'+gid+'|'+m);
+async function v36SealProof(pub,obj,k,id,gid,m){
+ const rsa=await crypto.subtle.importKey('jwk',pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+ const raw=await crypto.subtle.exportKey('raw',aes),iv=crypto.getRandomValues(new Uint8Array(12));
+ const box=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:v36Aad(k,id,gid,m)},aes,new TextEncoder().encode(JSON.stringify(obj)));
+ return {iv:colB64(iv),box:colB64(new Uint8Array(box)),wrap:colB64(new Uint8Array(await crypto.subtle.encrypt({name:'RSA-OAEP'},rsa,raw)))};
+}
+async function v36OpenProof(priv,env,k,id,gid,m){
+ const rsa=await crypto.subtle.importKey('jwk',priv,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+ const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},rsa,colBytes(env.wrap));
+ const aes=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:colBytes(env.iv),additionalData:v36Aad(k,id,gid,m)},aes,colBytes(env.box));
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function v36Fingerprint(pub){
+ const d=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pub.n+'|'+pub.e)));
+ return Array.from(d.slice(0,8),b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+async function v36ShowUploadCode(){
+ if(!colReady()||!colCfg?.v36ReceiptKeys)return alert('Enable member receipts first.');
+ alert('Member upload verification code: '+await v36Fingerprint(colCfg.v36ReceiptKeys.pub)+'\nShare with members privately so they can verify the encryption key.');
+}
+async function v36EnableReceipts(){
+ if(!colReady()||!crypto.subtle)return alert('Unlock Collection on HTTPS first.');
+ const k=kid,key=colKey;
+ if(!colCfg.v36ReceiptKeys){
+  if(!confirm('Enable encrypted member uploads for '+kname+'? Both Collection admins can open proofs with their shared password.'))return;
+  try{
+   const pair=await crypto.subtle.generateKey({name:'RSA-OAEP',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['encrypt','decrypt']);
+   const priv=await crypto.subtle.exportKey('jwk',pair.privateKey),pub=await crypto.subtle.exportKey('jwk',pair.publicKey);
+   if(kid!==k||colKey!==key)return;
+   if(!await colUpdateCfg(c=>{if(c.v36ReceiptKeys)throw Error('Receipt key already exists. Try publish again.');c.v36ReceiptKeys={priv,pub}}))return;
+  }catch(e){return alert('Key setup failed: '+e.message)}
+ }
+ if(kid!==k||colKey!==key||!colCfg?.v36ReceiptKeys)return;
+ try{await set(ref(db,v36PubPath(k)),{v:36,pub:colCfg.v36ReceiptKeys.pub});alert('Receipt upload enabled for '+kname+'. Member upload verification code: '+await v36Fingerprint(colCfg.v36ReceiptKeys.pub)+'\nShare this code privately with members.');}catch(e){alert('Publish failed. Retry Enable receipts. '+e.message)}
+}
+function v36ReceiptForm(){
+ if(adm()||!role)return;const g=meG();if(!g||!conn)return alert('LIVE connection and member login required.');
+ if(Number(g.amount||COL_DUE)!==COL_DUE)return alert('ഈ അംഗത്തിന്റെ പഴയ തുക ₹20,000 അല്ല. Admin-നെ ബന്ധപ്പെടുക.');
+ const months=getMonths().filter(m=>m<=MKF()&&!paid(g,m)&&!v36Mine(g).some(r=>r.m===m&&(r.s==='p'||r.s==='ok')));
+ if(!months.length)return alert('Upload ചെയ്യാവുന്ന മാസം ഇല്ല. Paid / pending status പരിശോധിക്കുക.');
+ modal('<h3>📷 Upload GPay proof</h3><p style="font-size:.8rem">₹20,000 മുഴുവൻ അടവ് designated admin-ന് അയച്ച ശേഷം മാത്രം. ഭാഗിക അടവുകൾ admin നേരിട്ട് രേഖപ്പെടുത്തണം.</p><label>Month<select id="v36Month">'+months.map(m=>'<option value="'+m+'"'+(m===MKF()?' selected':'')+'>'+esc(monthName(m))+'</option>').join('')+'</select></label><label>UPI Transaction ID / UTR<input id="v36Utr" maxlength="80" autocomplete="off" placeholder="Transaction reference"></label><label>Admin upload verification code<input id="v36Code" maxlength="32" placeholder="Enter code from admin" autocomplete="off"></label><label>Screenshot<input type="file" accept="image/*" id="v36Pic"></label><p style="font-size:.75rem;color:var(--m)">Proof encrypted on this device. Admin approval is required after checking the actual bank credit. Do not upload other personal information.</p><button class="btn" id="v36Submit" onclick="v36SubmitReceipt()">Submit for verification</button><button class="btn o" onclick="closeM()">Cancel</button>');
+}
+async function v36SubmitReceipt(){
+ const g=meG();if(!role||adm()||!g||!conn||!crypto.subtle)return alert('HTTPS / LIVE member login required.');
+ const m=$('v36Month')?.value,utr=colUTR($('v36Utr')?.value),file=$('v36Pic')?.files[0],btn=$('v36Submit'),k=kid,gid=String(g.id),id='v36_'+gid+'_'+m;
+ if(!btn||btn.disabled)return;
+ if(!colValidId(gid)||!getMonths().includes(m)||m>MKF()||paid(g,m)||Number(g.amount||COL_DUE)!==COL_DUE||!utr||utr.length>80||!file)return alert('Month, UTR and screenshot required.');
+ if(v36Mine(g).some(r=>r.m===m&&(r.s==='p'||r.s==='ok')))return alert('Request already submitted or verified.');
+ btn.disabled=true;btn.textContent='Encrypting / submitting…';
+ try{
+  const pub=(await get(ref(db,v36PubPath(k)))).val();
+  if(pub?.v!==36||!pub.pub)throw Error('Admin ഇതുവരെ encrypted receipt upload enable ചെയ്തിട്ടില്ല. Admin-നെ അറിയിക്കുക.');
+  const code=String($('v36Code')?.value||'').trim().replace(/\s|-/g,'').toUpperCase();
+  const expected=await v36Fingerprint(pub.pub);
+  if(code!==expected)throw Error('Upload verification code incorrect. Ask admin for the code.');
+  const proof=await colReceipt(file);
+  if(proof.image.length>200000)proof.image=await compressPhoto(file,850,.62);
+  if(proof.image.length>200000)throw Error('Screenshot too large. Crop to payment details and retry.');
+  const envelope=await v36SealProof(pub.pub,{utr,...proof,amount:COL_DUE},k,id,gid,m);
+  if(kid!==k||adm()||String(meG()?.id)!==gid)return;
+  const result=await runTransaction(ref(db,v36ReqPath(k,id)),v=>!v||v.s==='no'?{v:36,gid:g.id,n:g.mainName,m,a:COL_DUE,t:new Date().toISOString(),s:'p',proof:envelope,...(v?{previous:{t:v.t,s:v.s,reason:v.reason||'',reviewedAt:v.reviewedAt||'',proof:v.proof}}:{})}:undefined,{applyLocally:false});
+  if(!result.committed)throw Error('Already submitted or verified.');
+  closeM();alert('Receipt sent. Verification pending.');draw(true);
+ }catch(e){alert('Upload failed: '+e.message)}finally{if(btn.isConnected){btn.disabled=false;btn.textContent='Submit for verification'}}
+}
+function v36ReceiptInbox(){
+ const pending=reqs().filter(r=>r.v===36&&r.s==='p');
+ return '<div class="card"><h3>📥 Member receipt inbox ('+pending.length+')</h3><p style="font-size:.78rem;color:var(--m)">Enable once per Kuri. Proofs can be opened only after Collection unlock.</p><button class="btn o" onclick="v36EnableReceipts()">'+(colCfg?.v36ReceiptKeys?'Publish / repair upload key':'Enable member receipt upload')+'</button>'+(colCfg?.v36ReceiptKeys?'<button class="btn o" onclick="v36ShowUploadCode()">Show member upload code</button>':'')+pending.map(r=>'<div class="r"><span><b>'+esc(r.n)+'</b><br><small>'+esc(monthName(r.m))+' • '+v36Money(r.a)+'</small></span><button class="btn sm" onclick="v36ReviewReceipt('+JSON.stringify(r.id).replace(/"/g,'&quot;')+')">Review</button></div>').join('')+(pending.length?'':'<small>No pending encrypted receipts</small>')+'</div>';
+}
+async function v36ReviewReceipt(id){
+ if(!adm())return;
+ const r=ext[id];if(!colValidId(id)||!r||r.v!==36||r.s!=='p')return alert('Receipt unavailable or already reviewed.');
+ if(!colReady()||!colCfg.v36ReceiptKeys){goCollection36();return alert('Collection unlock ചെയ്ത് Member receipt inbox തുറക്കുക.')}
+ if(tab!=='collection')goCollection36();
+ if(colMonth!==r.m){colMonth=r.m;colListenMonth();colRedraw();return alert('Receipt month selected. Load കഴിഞ്ഞ് Review വീണ്ടും അമർത്തുക.')}
+ if(!colLedger?.winner)return alert('ഈ മാസത്തെ winner ആദ്യം തിരഞ്ഞെടുക്കുക.');
+ const key=colKey,k=kid;
+ try{
+  const p=await v36OpenProof(colCfg.v36ReceiptKeys.priv,r.proof,k,id,String(r.gid),r.m);
+  if(key!==colKey||k!==kid||colMonth!==r.m)return;
+  if(p.amount!==COL_DUE||!p.utr||!/^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(p.image||''))throw Error('Invalid encrypted proof');
+  modal('<h3>🔍 Verify member receipt</h3><p><b>'+esc(r.n)+'</b> • '+esc(monthName(r.m))+' • '+v36Money(p.amount)+'</p><p>UTR: '+esc(p.utr)+'</p><img alt="Uploaded payment screenshot" src="'+p.image+'" style="width:100%;max-height:55vh;object-fit:contain;border-radius:12px;margin:10px 0"><label>Actual recipient<select id="v36Recipient"><option value="1">'+esc(colAdmin('1'))+'</option><option value="2">'+esc(colAdmin('2'))+'</option></select></label><p style="font-size:.8rem">Bank credit, amount, recipient and UTR പരിശോധിച്ച ശേഷം മാത്രം Confirm. Screenshot മാത്രം മതിയല്ല.</p><button class="btn" id="v36Approve" onclick="v36ApproveReceipt('+JSON.stringify(id).replace(/"/g,'&quot;')+')">Confirm and record collection</button><button class="btn rd" onclick="v36RejectReceipt('+JSON.stringify(id).replace(/"/g,'&quot;')+')">Reject receipt</button><button class="btn o" onclick="closeM()">Close</button>');
+  $('v36Recipient').value=colActor;
+ }catch(e){alert('Proof തുറക്കാൻ കഴിഞ്ഞില്ല: '+e.message)}
+}
+function goCollection36(){tab='collection';draw(true)}
+async function v36ApproveReceipt(id){
+ if(!colMonthReady()||!colCfg?.v36ReceiptKeys||!colLedger.winner)return alert('Collection must be open.');
+ const btn=$('v36Approve'),to=$('v36Recipient')?.value,k=kid,m=colMonth,key=colKey;
+ if(!btn||btn.disabled||!['1','2'].includes(to))return;
+ if(!confirm('Actual bank credit ₹20,000, UTR and recipient verified?'))return;
+ btn.disabled=true;
+ try{
+  const r=(await get(ref(db,v36ReqPath(k,id)))).val();
+  if(r?.v!==36||r.s!=='p'||r.m!==m||r.a!==COL_DUE)throw Error('Request changed. Refresh inbox.');
+  const gid=String(r.gid),p=await v36OpenProof(colCfg.v36ReceiptKeys.priv,r.proof,k,id,gid,m);
+  if(key!==colKey||k!==kid||m!==colMonth)return;
+  if(p.amount!==COL_DUE||!p.utr||!/^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(p.image||''))throw Error('Invalid proof');
+  let recorded=colRows().find(x=>!x.voided&&x.requestId===id&&x.member===gid&&x.status==='confirmed');
+  if(recorded&&(recorded.utr!==p.utr||recorded.hash!==p.hash))throw Error('Existing receipt does not match this proof. Reconcile manually.');
+  if(!recorded){
+   if(colLedger.locked)throw Error('Month locked.');
+   if(colLegacy(gid)&&!confirm('Old Paid mark already exists. Confirm this is the same installment, not an additional payment. Continue only if not recorded in Collection.'))return;
+   const row=colTotals().members[gid];
+   if(!row||row.confirmed+row.pending+COL_DUE>COL_DUE||colDuplicate(colLedger,p.utr,p.hash))throw Error('Winner / duplicate / existing payment — reconcile manually before approval.');
+   const claim=await runTransaction(ref(db,v36ReqPath(k,id)),v=>v?.s==='p'&&v.proof?.box===r.proof.box?{...v,processing:'approve'}:undefined,{applyLocally:false});
+   if(!claim.committed)throw Error('Request changed before approval.');
+   if(!await colUpdate(l=>{
+    const row=colTotals(l).members[gid];
+    if(!row||row.confirmed+row.pending+COL_DUE>COL_DUE)throw Error('Winner exempt / already recorded / partial payment exists. Reconcile manually.');
+    if(colDuplicate(l,p.utr,p.hash))throw Error('Duplicate UTR / screenshot. Reconcile existing entry.');
+    l.payments.push({id:colId(),requestId:id,member:gid,amount:COL_DUE,to,method:'gpay',status:'confirmed',utr:p.utr,image:p.image,hash:p.hash||'',note:'Member receipt verified',actor:colActor,at:new Date().toISOString()});
+   },'Member receipt verified: '+colName(gid)))return;
+  }
+  if(key!==colKey||k!==kid||m!==colMonth)return;
+  // Preserve original paid records; only publish a confirmed full installment.
+  const raw=(await get(ref(db,'mashood_kuri_'+k+'/groups'))).val()||{};
+  const entry=Object.entries(raw).find(([x,g])=>String(g?.id)===gid);
+  if(!entry)throw Error('Member not found; ledger recorded. Restore member and retry to sync paid mark.');
+  if(!entry[1].monthlyPayments?.[m])await update(ref(db,'mashood_kuri_'+k+'/groups'),{[entry[0]+'/monthlyPayments/'+m]:true});
+  const result=await runTransaction(ref(db,v36ReqPath(k,id)),v=>v?.s==='p'&&v.proof?.box===r.proof.box?{...v,s:'ok',processing:null,reviewedAt:new Date().toISOString()}:undefined,{applyLocally:false});
+  if(!result.committed)throw Error('Ledger recorded; request status changed. Review before further action.');
+  closeM();alert('Verified. Collection and Paid mark updated.');draw(true);
+ }catch(e){alert('Review: '+e.message+' If ledger was recorded but sync failed, retry the same request; it will not be added twice.')}finally{if(btn.isConnected)btn.disabled=false}
+}
+async function v36RejectReceipt(id){
+ if(!colReady()||!adm())return;
+ const reason=prompt('Reason for rejection (member can view it):');if(!reason?.trim())return;
+ try{const k=kid,r=ext[id];if(!r||r.v!==36||r.s!=='p')return;
+ if(colMonth!==r.m||!colLedger)throw Error('Open the receipt month first.');
+ if(colRows().some(x=>!x.voided&&x.requestId===id))throw Error('Already recorded in Collection. Reconcile before rejecting.');
+ const result=await runTransaction(ref(db,v36ReqPath(k,id)),v=>v?.s==='p'&&!v.processing&&v.proof?.box===r.proof.box?{...v,s:'no',reason:reason.trim().slice(0,160),reviewedAt:new Date().toISOString()}:undefined,{applyLocally:false});
+ if(!result.committed)throw Error('Receipt changed.');closeM();draw(true);
+ }catch(e){alert(e.message)}
+}
+W({v36ShowUploadCode,v36Statement,v36ReceiptForm,v36SubmitReceipt,v36EnableReceipts,v36ReviewReceipt,v36ApproveReceipt,v36RejectReceipt});
 
 // Support shareable application link: ?apply=1 or #apply
 const isApplyMode = /[?&]apply=1|#apply/i.test(location.href);
